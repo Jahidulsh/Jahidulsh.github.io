@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Md Jahidul Islam Shihab — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-hover: #1a2436;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      height: 68px;
+    }
+    .logo { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 1.1rem; color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 100px 0 80px; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      background: var(--accent-glow); color: var(--accent);
+      font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; margin-bottom: 20px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; margin-bottom: 18px; }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 680px; margin-bottom: 32px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 14px; }
+    .btn {
+      padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+      transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: var(--accent); color: #0b0f19; }
+    .btn-primary:hover { background: #7dd3fc; transform: translateY(-2px); }
+    .btn-outline { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); background: var(--surface-hover); transform: translateY(-2px); }
+
+    /* Sections */
+    section { padding: 70px 0; border-top: 1px solid var(--border); }
+    .section-title { font-size: 1.8rem; font-weight: 700; margin-bottom: 10px; }
+    .section-sub { color: var(--muted); margin-bottom: 36px; }
+
+    /* Skills */
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-pill {
+      padding: 8px 16px; border-radius: 8px; background: var(--surface);
+      border: 1px solid var(--border); font-family: 'JetBrains Mono', monospace;
+      font-size: 0.88rem; color: #e5e7eb;
+    }
+
+    /* Projects Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 26px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: all 0.25s ease;
+    }
+    .card:hover { border-color: var(--accent); background: var(--surface-hover); transform: translateY(-4px); }
+    .card-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;
+    }
+    .card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+    .card p { font-size: 0.94rem; color: var(--muted); margin-bottom: 20px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; }
+    .tech-list { color: #94a3b8; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+    .card-link { color: var(--accent); font-weight: 600; }
+    .card-link:hover { text-decoration: underline; }
+
+    /* Footer */
+    footer { padding: 48px 0; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.9rem; }
+    .socials { display: flex; justify-content: center; gap: 24px; margin-bottom: 16px; font-weight: 500; }
+    .socials a:hover { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="logo">&lt;Jahidulsh /&gt;</a>
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="hero">
+      <div class="badge">B.Sc. in CSE @ BUBT &bull; Dhaka, Bangladesh</div>
+      <h1>Md Jahidul Islam Shihab</h1>
+      <p>
+        Computer Science & Engineering undergraduate building decentralized Blockchain applications,
+        Machine Learning security research, and Full-Stack Web & Mobile systems.
+      </p>
+      <div class="btn-group">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="https://github.com/Jahidulsh" target="_blank" class="btn btn-outline">GitHub</a>
+        <a href="https://www.linkedin.com/in/jahidulislamshihab" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="mailto:shihab2004s@gmail.com" class="btn btn-outline">Email Me</a>
+      </div>
+    </header>
+
+    <section id="skills">
+      <h2 class="section-title">Tech Stack</h2>
+      <p class="section-sub">Languages, frameworks, and tools I work with.</p>
+      <div class="skills-wrap">
+        <span class="skill-pill">Python</span>
+        <span class="skill-pill">Solidity</span>
+        <span class="skill-pill">Java</span>
+        <span class="skill-pill">JavaScript</span>
+        <span class="skill-pill">Dart / Flutter</span>
+        <span class="skill-pill">Flask</span>
+        <span class="skill-pill">Ethereum / Remix</span>
+        <span class="skill-pill">Machine Learning</span>
+        <span class="skill-pill">Firebase</span>
+        <span class="skill-pill">SQL / SQLite</span>
+        <span class="skill-pill">Networking (Cisco)</span>
+        <span class="skill-pill">LaTeX</span>
+        <span class="skill-pill">Git & GitHub</span>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-sub">Selected academic, research, and software development work.</p>
+      <div class="grid">
+        <div class="card">
+          <div>
+            <div class="card-tag">Blockchain &bull; Solidity</div>
+            <h3>Fake Product Detector</h3>
+            <p>Decentralized anti-counterfeit verification platform using Ethereum smart contracts, clone-attack simulations, gas/latency benchmarks, and a full LaTeX research report.</p>
+          </div>
+          <div class="card-footer">
+            <span class="tech-list">Solidity &bull; Python &bull; LaTeX</span>
+            <a href="https://github.com/Jahidulsh/fake-product-detector-blockchain" target="_blank" class="card-link">Source &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-tag">ML &bull; Cybersecurity Research</div>
+            <h3>Malware-Image Packing Sensitivity</h3>
+            <p>Cross-architecture deep learning evaluation analyzing how binary packing affects the accuracy and robustness of malware-image classifiers, complete with research paper.</p>
+          </div>
+          <div class="card-footer">
+            <span class="tech-list">Python &bull; Deep Learning</span>
+            <a href="https://github.com/Jahidulsh/malware-image-packing-sensitivity" target="_blank" class="card-link">Source &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-tag">Full-Stack Web</div>
+            <h3>QR Attendance & Certificate System</h3>
+            <p>Real-time Flask web platform enabling QR-based student attendance tracking, interactive teacher quizzes, and automated PDF certificate generation.</p>
+          </div>
+          <div class="card-footer">
+            <span class="tech-list">Python &bull; Flask &bull; SQLite</span>
+            <a href="https://github.com/Jahidulsh/qr-attendance-certificate-system" target="_blank" class="card-link">Source &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-tag">Mobile &bull; SDP-300</div>
+            <h3>GoBuddy</h3>
+            <p>Cross-platform mobile application built with Flutter, powered by a Python backend and Firebase services for real-time data synchronization.</p>
+          </div>
+          <div class="card-footer">
+            <span class="tech-list">Flutter &bull; Python &bull; Firebase</span>
+            <a href="https://github.com/Jahidulsh/Gobuddy" target="_blank" class="card-link">Source &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-tag">Python Desktop &bull; SDP-200</div>
+            <h3>The Game Hive</h3>
+            <p>Multi-game desktop application bundling 5 classic games (Maze, BrickBuster, Hangman, Trapper, Tic-Tac-Toe) with a unified leaderboard and player statistics.</p>
+          </div>
+          <div class="card-footer">
+            <span class="tech-list">Python &bull; JSON</span>
+            <a href="https://github.com/Jahidulsh/the-game-hive" target="_blank" class="card-link">Source &rarr;</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <div>
+            <div class="card-tag">Java OOP</div>
+            <h3>SmartBill (SuperMarket System)</h3>
+            <p>Object-oriented retail billing and inventory management system featuring dynamic customer discounts, persistent stock tracking, and automated receipt generation.</p>
+          </div>
+          <div class="card-footer">
+            <span class="tech-list">Java &bull; OOP &bull; File I/O</span>
+            <a href="https://github.com/Jahidulsh/Super-Market-System" target="_blank" class="card-link">Source &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="socials">
+        <a href="https://github.com/Jahidulsh" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/jahidulislamshihab" target="_blank">LinkedIn</a>
+        <a href="mailto:shihab2004s@gmail.com">shihab2004s@gmail.com</a>
+      </div>
+      <p>&copy; 2026 Md Jahidul Islam Shihab. Built with HTML & CSS.</p>
+    </div>
+  </footer>
+</body>
+</html>

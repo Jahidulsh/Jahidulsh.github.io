@@ -2,7 +2,7 @@
   "profile": {
     "name": "Md Jahidul Islam Shihab",
     "shortLogo": "<Jahidulsh />",
-    "badge": "Open to International Roles & M.Sc. Research",
+    "badge": "Open to Software Engineering & M.Sc. Opportunities",
     "location": "Dhaka, Bangladesh",
     "university": "Bangladesh University of Business and Technology (BUBT)",
     "degree": "B.Sc. in Computer Science & Engineering (Final Year)",
@@ -12,11 +12,11 @@
     "avatar": "https://github.com/Jahidulsh.png",
     "cvUrl": "./cv.pdf",
     "roles": [
-      "Final-Year CSE & Computer Vision Capstone Lead",
-      "Federated Learning & Deep Learning Researcher",
-      "Blockchain & Full-Stack Software Engineer"
+      "Final-Year CSE & Computer Vision Capstone Developer",
+      "Machine Learning & Cybersecurity Builder",
+      "Blockchain (Solidity) & Full-Stack Engineer"
     ],
-    "summary": "Final-year Computer Science & Engineering undergraduate building real-time computer vision systems, privacy-preserving machine learning research, Solidity smart contracts, and scalable full-stack applications."
+    "summary": "Final-year Computer Science & Engineering undergraduate building real-time computer vision systems, machine learning security benchmarks, Solidity smart contracts, and scalable full-stack applications."
   },
   "research": [
     {
@@ -41,30 +41,6 @@
       "abstract": "Empirical deep learning study evaluating how binary packing impacts classification robustness across multiple convolutional and modern vision architectures on malware-image representations.",
       "keywords": ["Deep Learning", "Malware Analysis", "Computer Vision", "Cybersecurity"],
       "repoUrl": "https://github.com/Jahidulsh/malware-image-packing-sensitivity",
-      "paperUrl": ""
-    },
-    {
-      "id": "federated-learning",
-      "featured": false,
-      "title": "Privacy-Preserving Federated Learning for Distributed Environments",
-      "status": "Ongoing Research",
-      "year": "2026",
-      "venue": "Distributed Machine Learning",
-      "abstract": "Investigating communication-efficient model aggregation and robustness under non-IID client data distributions without centralizing sensitive user data.",
-      "keywords": ["Federated Learning", "FedAvg", "Privacy-Preserving ML", "PyTorch"],
-      "repoUrl": "",
-      "paperUrl": ""
-    },
-    {
-      "id": "deep-learning",
-      "featured": false,
-      "title": "Deep Learning Architecture Robustness & Representation Analysis",
-      "status": "Ongoing Research",
-      "year": "2026",
-      "venue": "Neural Network Research",
-      "abstract": "Exploring generalization behavior, transfer learning efficiency, and domain-shift resilience across vision and security-focused neural network architectures.",
-      "keywords": ["Deep Learning", "Transfer Learning", "Robustness", "Python"],
-      "repoUrl": "",
       "paperUrl": ""
     }
   ],
@@ -149,7 +125,7 @@
     },
     {
       "group": "// AI, ML & Computer Vision",
-      "items": ["Deep Learning", "Federated Learning", "OpenCV", "YOLOv11-Pose", "MediaPipe", "Scikit-learn", "Jupyter"]
+      "items": ["Deep Learning", "OpenCV", "YOLOv11-Pose", "MediaPipe", "Scikit-learn", "Jupyter"]
     },
     {
       "group": "// Blockchain & Security",

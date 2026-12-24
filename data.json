@@ -91,7 +91,7 @@
                      {
                          "title":  "QR Attendance \u0026 Certificate System",
                          "category":  "web",
-                         "tag":  "Full-Stack Web",
+                         "tag":  "Full-Stack Web • SDP-400",
                          "description":  "Real-time Flask web platform enabling QR-based student attendance tracking, interactive teacher quizzes, and automated PDF certificate generation.",
                          "stack":  "Python • Flask • SQLite",
                          "url":  "https://github.com/Jahidulsh/qr-attendance-certificate-system"
@@ -186,3 +186,4 @@
                    }
                ]
 }
+

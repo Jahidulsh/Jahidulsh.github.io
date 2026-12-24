@@ -1,0 +1,163 @@
+﻿{
+  "profile": {
+    "name": "Md Jahidul Islam Shihab",
+    "shortLogo": "<Jahidulsh />",
+    "badge": "Open to International Roles & M.Sc. Research",
+    "location": "Dhaka, Bangladesh",
+    "university": "Bangladesh University of Business and Technology (BUBT)",
+    "degree": "B.Sc. in Computer Science & Engineering (Final Year)",
+    "email": "shihab2004s@gmail.com",
+    "github": "https://github.com/Jahidulsh",
+    "linkedin": "https://www.linkedin.com/in/jahidulislamshihab",
+    "avatar": "https://github.com/Jahidulsh.png",
+    "cvUrl": "./cv.pdf",
+    "roles": [
+      "Final-Year CSE & Computer Vision Capstone Lead",
+      "Federated Learning & Deep Learning Researcher",
+      "Blockchain & Full-Stack Software Engineer"
+    ],
+    "summary": "Final-year Computer Science & Engineering undergraduate building real-time computer vision systems, privacy-preserving machine learning research, Solidity smart contracts, and scalable full-stack applications."
+  },
+  "research": [
+    {
+      "id": "bmrev",
+      "featured": true,
+      "title": "BMRev: Body Movement Recognition and Evaluation Framework",
+      "status": "Final-Year Capstone",
+      "year": "2026",
+      "venue": "B.Sc. CSE Capstone • BUBT",
+      "abstract": "A markerless, single-camera computer vision framework integrating OpenCV, YOLOv11-Pose, and MediaPipe Pose (33 body landmarks) with temporal filtering, joint-angle deviation analysis, and real-time visual/audio posture feedback.",
+      "keywords": ["Computer Vision", "YOLOv11-Pose", "MediaPipe", "OpenCV", "Joint-Angle Analysis"],
+      "repoUrl": "https://github.com/Jahidulsh/bmrev-capstone-framework",
+      "paperUrl": ""
+    },
+    {
+      "id": "malware-packing",
+      "featured": false,
+      "title": "Cross-Architecture Evaluation of Packing Sensitivity in Malware-Image Classifiers",
+      "status": "Completed",
+      "year": "2026",
+      "venue": "ML & Cybersecurity Research",
+      "abstract": "Empirical deep learning study evaluating how binary packing impacts classification robustness across multiple convolutional and modern vision architectures on malware-image representations.",
+      "keywords": ["Deep Learning", "Malware Analysis", "Computer Vision", "Cybersecurity"],
+      "repoUrl": "https://github.com/Jahidulsh/malware-image-packing-sensitivity",
+      "paperUrl": ""
+    },
+    {
+      "id": "federated-learning",
+      "featured": false,
+      "title": "Privacy-Preserving Federated Learning for Distributed Environments",
+      "status": "Ongoing Research",
+      "year": "2026",
+      "venue": "Distributed Machine Learning",
+      "abstract": "Investigating communication-efficient model aggregation and robustness under non-IID client data distributions without centralizing sensitive user data.",
+      "keywords": ["Federated Learning", "FedAvg", "Privacy-Preserving ML", "PyTorch"],
+      "repoUrl": "",
+      "paperUrl": ""
+    },
+    {
+      "id": "deep-learning",
+      "featured": false,
+      "title": "Deep Learning Architecture Robustness & Representation Analysis",
+      "status": "Ongoing Research",
+      "year": "2026",
+      "venue": "Neural Network Research",
+      "abstract": "Exploring generalization behavior, transfer learning efficiency, and domain-shift resilience across vision and security-focused neural network architectures.",
+      "keywords": ["Deep Learning", "Transfer Learning", "Robustness", "Python"],
+      "repoUrl": "",
+      "paperUrl": ""
+    }
+  ],
+  "projects": [
+    {
+      "title": "Fake Product Detector",
+      "category": "blockchain",
+      "tag": "Blockchain • Solidity",
+      "description": "Decentralized anti-counterfeit verification platform using Ethereum smart contracts, clone-attack simulations, gas/latency benchmarks, and a complete LaTeX research report.",
+      "stack": "Solidity • Python • LaTeX",
+      "url": "https://github.com/Jahidulsh/fake-product-detector-blockchain"
+    },
+    {
+      "title": "BMRev Capstone Framework",
+      "category": "ml",
+      "tag": "Computer Vision • Capstone",
+      "description": "Single-camera real-time human movement recognition and posture evaluation pipeline combining YOLOv11-Pose localization with MediaPipe 33-landmark joint-angle analysis.",
+      "stack": "OpenCV • YOLOv11 • MediaPipe",
+      "url": "https://github.com/Jahidulsh/bmrev-capstone-framework"
+    },
+    {
+      "title": "Malware-Image Packing Sensitivity",
+      "category": "ml",
+      "tag": "Deep Learning • Security",
+      "description": "Cross-architecture deep learning benchmark measuring how binary packing degrades malware-image classifiers, complete with reproducible scripts and paper.",
+      "stack": "Python • Deep Learning",
+      "url": "https://github.com/Jahidulsh/malware-image-packing-sensitivity"
+    },
+    {
+      "title": "QR Attendance & Certificate System",
+      "category": "web",
+      "tag": "Full-Stack Web",
+      "description": "Real-time Flask web platform enabling QR-based student attendance tracking, interactive teacher quizzes, and automated PDF certificate generation.",
+      "stack": "Python • Flask • SQLite",
+      "url": "https://github.com/Jahidulsh/qr-attendance-certificate-system"
+    },
+    {
+      "title": "GoBuddy (SDP-300)",
+      "category": "web",
+      "tag": "Mobile • Flutter & Python",
+      "description": "Cross-platform mobile application built with Flutter, backed by a Python backend and Firebase services for real-time data synchronization.",
+      "stack": "Flutter • Python • Firebase",
+      "url": "https://github.com/Jahidulsh/Gobuddy"
+    },
+    {
+      "title": "The Game Hive (SDP-200)",
+      "category": "core",
+      "tag": "Python Desktop",
+      "description": "Multi-game desktop application bundling 5 classic games (Maze, BrickBuster, Hangman, Trapper, Tic-Tac-Toe) with a unified leaderboard and statistics engine.",
+      "stack": "Python • JSON",
+      "url": "https://github.com/Jahidulsh/the-game-hive"
+    },
+    {
+      "title": "SmartBill (SuperMarket System)",
+      "category": "core",
+      "tag": "Java OOP",
+      "description": "Object-oriented retail billing and inventory management system featuring runtime polymorphism discounts, persistent stock tracking, and receipt generation.",
+      "stack": "Java • OOP • File I/O",
+      "url": "https://github.com/Jahidulsh/Super-Market-System"
+    },
+    {
+      "title": "Smart-Task",
+      "category": "web",
+      "tag": "Web Application",
+      "description": "Workflow and task management web app with admin controls, relational database schema, and full system analysis & design documentation.",
+      "stack": "Python • HTML • SQL",
+      "url": "https://github.com/Jahidulsh/Smart-Task"
+    },
+    {
+      "title": "SMS Spam Detection",
+      "category": "ml",
+      "tag": "Machine Learning • NLP",
+      "description": "Supervised NLP classification pipeline built in Python and Jupyter Notebook to accurately filter spam vs. ham SMS messages.",
+      "stack": "Python • Scikit-learn • Jupyter",
+      "url": "https://github.com/Jahidulsh/ai-course-project"
+    }
+  ],
+  "skills": [
+    {
+      "group": "// Languages",
+      "items": ["Python", "Solidity", "Java", "JavaScript", "Dart", "SQL", "LaTeX"]
+    },
+    {
+      "group": "// AI, ML & Computer Vision",
+      "items": ["Deep Learning", "Federated Learning", "OpenCV", "YOLOv11-Pose", "MediaPipe", "Scikit-learn", "Jupyter"]
+    },
+    {
+      "group": "// Blockchain & Security",
+      "items": ["Ethereum", "Smart Contracts", "Remix IDE", "Malware Analysis", "Network Security", "Cisco Packet Tracer"]
+    },
+    {
+      "group": "// Web, Mobile & DevOps",
+      "items": ["Flask", "Flutter", "Firebase", "SQLite / MySQL", "Git & GitHub", "Linux", "HTML5 / CSS3"]
+    }
+  ]
+}

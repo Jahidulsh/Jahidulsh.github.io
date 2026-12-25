@@ -84,7 +84,7 @@
                          "title":  "Malware-Image Packing Sensitivity",
                          "category":  "ml",
                          "tag":  "Deep Learning • Security",
-                         "description":  "Cross-architecture deep learning benchmark measuring how binary packing degrades malware-image classifiers, complete with reproducible scripts and paper.",
+                         "description":  "Cross-architecture deep learning benchmark measuring how binary packing affects malware-image classifiers differently across datasets, complete with reproducible scripts and paper.",
                          "stack":  "Python • Deep Learning",
                          "url":  "https://github.com/Jahidulsh/malware-image-packing-sensitivity"
                      },
@@ -100,8 +100,8 @@
                          "title":  "GoBuddy (SDP-300)",
                          "category":  "web",
                          "tag":  "Mobile • Flutter \u0026 Python",
-                         "description":  "Cross-platform mobile application built with Flutter, backed by a Python backend and Firebase services for real-time data synchronization.",
-                         "stack":  "Flutter • Python • Firebase",
+                         "description":  "Cross-platform mobile application built with Flutter, backed by a Python backend and FastAPI & SQLite services for real-time data synchronization.",
+                         "stack":  "Flutter • Python • FastAPI & SQLite",
                          "url":  "https://github.com/Jahidulsh/Gobuddy"
                      },
                      {
@@ -177,7 +177,7 @@
                        "items":  [
                                      "Flask",
                                      "Flutter",
-                                     "Firebase",
+                                     "FastAPI & SQLite",
                                      "SQLite / MySQL",
                                      "Git \u0026 GitHub",
                                      "Linux",
@@ -186,5 +186,6 @@
                    }
                ]
 }
+
 
 

@@ -82,7 +82,7 @@
   const stage = new THREE.Group(), built = {}; stage.visible = false; tableScene.add(stage);
   const veil = new THREE.Sprite(new THREE.SpriteMaterial({ map: paint(256, 256, (x) => { const q = x.createRadialGradient(128, 128, 0, 128, 128, 128); q.addColorStop(0, "rgba(9,34,31,.97)"); q.addColorStop(.62, "rgba(9,34,31,.93)"); q.addColorStop(1, "rgba(9,34,31,0)"); x.fillStyle = q; x.fillRect(0, 0, 256, 256); }), transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); veil.renderOrder = 1; veil.visible = false; tableScene.add(veil);
   const say = $("#caption"), buttons = articles.map((el, i) => { const b = el.querySelector(".open-jar"); b.hidden = false; b.addEventListener("click", () => toggle(i)); return b; });
-  let open = -1, lift = 0, played = 0, current = 0;
+  let open = -1, soften = 0, lift = 0, played = 0, current = 0;
   function toggle(i, ready) {
     if (open === i) { shut(); return; }
     const away = small && !ready && Math.abs(articles[i].getBoundingClientRect().top) > H * .18;      // on a phone the scene is above the text
@@ -90,9 +90,9 @@
     shut(); if (!table.jars[i].jar) { waiting = i; return; }
     const id = ids[i]; if (!built[id]) { built[id] = { demo: demos[id](), burst: makeBurst(id) }; stage.add(built[id].demo.group, built[id].burst.mesh); }
     for (const k in built) built[k].demo.group.visible = built[k].burst.mesh.visible = k === id;
-    built[id].demo.reset?.(); open = i; played = 0; lift = 0; waiting = -1; say.textContent = articles[i].dataset.say; buttons[i].textContent = "Close the jar"; buttons[i].setAttribute("aria-expanded", "true");
+    built[id].demo.reset?.(); open = i; played = 0; lift = 0; waiting = -1; if (dpr < 1) { soften = dpr; dpr = 1; layout(); } slow = 0; say.textContent = articles[i].dataset.say; buttons[i].textContent = "Close the jar"; buttons[i].setAttribute("aria-expanded", "true");
   }
-  function shut() { if (open < 0) return; busy = last; buttons[open].textContent = "Open the jar"; buttons[open].setAttribute("aria-expanded", "false"); open = -1; say.classList.remove("on"); }
+  function shut() { if (open < 0) return; busy = last; buttons[open].textContent = "Open the jar"; buttons[open].setAttribute("aria-expanded", "false"); open = -1; say.classList.remove("on"); if (soften) { dpr = soften; soften = 0; layout(); } }
 
   let W = 0, H = 0, small = false, wide = 1, dpr = 1; const view = 2 * 14 * Math.tan(17.5 * Math.PI / 180);
   const layout = () => {
@@ -103,8 +103,8 @@
     g.scale.setScalar(s); g.userData.s = s; g.userData.top = view * .5 - 5.75 * s - .75; g.userData.low = small ? -view * .5 + (H > 700 ? .5 : .05) : -2.98 * s;
     g.position.set(small ? 0 : wide * .5 - 4.25 * s, g.userData.low, 0);
     const k = small ? Math.min(.92, wide / 5.4) : Math.min(1.5, wide / 12);
-    T.scale.setScalar(k); T.position.set(small ? 0 : wide * .228, small ? view * .13 : -1.5, 0); T.userData.y = T.position.y; T.rotation.x = small ? .3 : .24;
-    { const S = stage.userData, near = 11.4 / 14; S.z = 2.6; S.x = T.position.x * near; S.s = small ? Math.min(.8, wide * near / 5.05, H * .0009) : Math.min(1.06, wide * near / 12.2); S.y = small ? view * near * (.5 - 88 / H) - 1.5 * S.s : .93; S.from = small ? .2 : -1.6; say.style.left = small ? "" : ((S.x / (wide * near) + .5) * W).toFixed(0) + "px"; }
+    T.scale.setScalar(k); T.userData.k = k; T.position.set(small ? 0 : wide * .228, small ? view * .13 : -1.5, 0); T.userData.y = T.position.y; T.rotation.x = T.userData.tilt = small ? .3 : .24;
+    { const S = stage.userData, near = 11.4 / 14; S.z = 2.6; S.x = T.position.x * near; S.s = small ? Math.min(.8, wide * near / 5.7, H * .0007) : Math.min(1, wide * near / 12.6); S.y = small ? view * near * (.5 - 122 / H) - 1.42 * S.s : 1.02; S.from = small ? .2 : -1.6; say.style.left = small ? "" : ((S.x / (wide * near) + .5) * W).toFixed(0) + "px"; }
     names.style.display = small ? "none" : ""; seen = "";
   };
   let seen = ""; layout(); let wait; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(layout, 80); });
@@ -121,7 +121,6 @@
     shop.mill.userData.tick(clock); shop.man.userData.tick(clock, last ? 1 : soft(1.6 - Math.abs(clock - 2.4)), mouse.sx, mouse.sy);
     shop.beam.rotation.z = Math.sin(clock * .9) * .07; shop.pans.forEach(p => p.rotation.z = -shop.beam.rotation.z);
     const step = Math.floor(clock * 2.4); if (step !== u.step) { u.step = step; for (let i = 0; i < shop.bulbs.count; i++) shop.bulbs.setColorAt(i, (step + i) % 3 ? white : dark); shop.bulbs.instanceColor.needsUpdate = true; }
-    const sp = calm ? 0 : Math.floor(clock / 2.6); if (sp !== u.sp) { u.sp = sp; shop.write(sp); }
     for (const c of shop.cables) c.curve.getPoint((clock * c.speed + c.off) % 1, c.pulse[0].position);
     if (!small) {
       const key = [g.rotation.x.toFixed(4), g.rotation.y.toFixed(4), W, H].join();
@@ -148,17 +147,21 @@
     current = Math.round(goal); if (open >= 0 && Math.abs(goal - open) > .3) shut();
     if (waiting >= 0 && open < 0 && Math.abs(turn - waiting) < .06 && Math.abs(goal - waiting) < .06) toggle(waiting, true);
     const live = open >= 0; lift = calm ? +live : mix(lift, live ? 1 : 0, 1 - Math.exp(-dt * (live ? 4.5 : 9))); if (live && lift > .995) lift = 1; if (!live && lift < .005) lift = 0;
-    T.position.y = T.userData.y - lift * (small ? .55 : 1.5); stage.visible = veil.visible = lift > 0;
-    table.jars.forEach((j, i) => { const cap = j.jar && j.jar.userData.cap; if (!cap) return; const k = i === open || (open < 0 && i === shownJar) ? soft(lift * 1.5) : 0; cap.rotation.x = -2.75 * k; if (k) j.plug.position.y += .5 * k; });
+    T.position.y = T.userData.y - lift * (small ? 1.02 : 1.62); T.scale.setScalar(T.userData.k * (small ? 1 - .13 * lift : 1)); T.rotation.x = mix(T.userData.tilt, small ? .2 : .13, lift); stage.visible = veil.visible = lift > 0;
+    table.jars.forEach((j, i) => { const cap = j.jar && j.jar.userData.cap; if (!cap) return; const k = i === open || (open < 0 && i === shownJar) ? soft(lift * 1.5) : 0; cap.rotation.x = -1.7 * k; cap.position.y = .67 + .25 * k; cap.scale.setScalar(Math.max(.001, 1 - k * k)); });      // the lid lifts off and is put away
+    // Clear the table: cables go back into the switch, the switch sinks, and only the open jar and its two neighbours stay
+    const tidy = soft(lift * 1.35), rest1 = 1 - tidy; table.hub.scale.y = Math.max(.001, rest1); table.hub.visible = rest1 > .01;
+    table.jars.forEach((j, i) => { const n = j.wire.geometry.index.count; j.wire.visible = rest1 > .02; j.wire.geometry.setDrawRange(0, Math.floor(n * rest1 / 42) * 42); j.plug.visible = lift < .04; let d = Math.abs(i - turn); d = Math.min(d, ids.length - d); const keep = d < 1.45 ? 1 : rest1; j.holder.visible = keep > .02; j.holder.scale.setScalar(Math.max(.001, keep)); });
+    table.pulses.forEach(p => p.dot.visible = lift < .04);
     if (live) shownJar = open;
     if (lift > 0) {
       const it = built[ids[shownJar]], k = soft((lift - .12) / .8), S = stage.userData; if (live) played += dt; busy = last;
       stage.position.set(S.x, mix(S.from, S.y, k), S.z); stage.scale.setScalar(Math.max(.001, S.s * k)); stage.rotation.set(.05 + mouse.sy * .12, (small ? -.08 : -.16) + mouse.sx * .3, 0);
       veil.material.opacity = k; veil.position.set(S.x, S.y, S.z - 1.5); veil.scale.set(S.s * 8, S.s * 6, 1);
-      play.at = play.world / S.s; play.play = performance.now() - play.time < 2500; it.demo.tick(calm ? it.demo.still : Math.max(0, played - .45), calm && !play.play ? 0 : dt, play); it.burst.tick(calm ? 9 : played); say.classList.toggle("on", live && k > .8);
+      play.at = play.world / S.s; play.play = performance.now() - play.time < 2500; it.demo.tick(calm ? it.demo.still : Math.max(0, played - .45), calm && !play.play ? 0 : dt, play); it.burst.tick(calm ? 9 : played); say.classList.toggle("on", live && k > .8 && (calm || played > 1.5));
     }
     table.pulses.forEach((p, i) => p.curve.getPoint((clock * .35 + i * .29) % 1, p.dot.position));
-    table.leds.forEach((l, i) => l.visible = Math.sin(clock * 7 + i * 2.1) > -.4);
+    table.leds.forEach((l, i) => l.visible = lift < .04 && Math.sin(clock * 7 + i * 2.1) > -.4);
     renderer.render(tableScene, camera);
   }
   const spin = new THREE.Group(); while (T.children.length) spin.add(T.children[0]); T.add(spin);
@@ -172,7 +175,7 @@
     const inHero = hero.getBoundingClientRect().bottom > 0, p = projects.getBoundingClientRect(), inTable = p.top < H && p.bottom > 0, inEnd = contact.getBoundingClientRect().top < H;
     names.style.visibility = (inHero || inEnd) && shown ? "visible" : "hidden";
     if (!inHero && !inTable && !inEnd) return;                        // a plain section covers the 3D: rest
-    if (gap < 1000) { slow += gap > 24 ? 1 : -.5; slow = Math.max(0, slow); if (++count > 40 && slow > 30) { slow = 0; if (dpr > .7) { dpr *= .82; layout(); } else rest = true; } }
+    if (gap < 1000) { slow += gap > 24 ? 1 : -.5; slow = Math.max(0, slow); if (++count > 40 && slow > 30) { slow = 0; if (dpr > .85) { dpr *= .82; layout(); } else if (open < 0) rest = true; } }
     const now = scrollY + "|" + mouse.x + mouse.y; if (now !== moved) { moved = now; busy = t; }
     if (rest && shown && open < 0 && waiting < 0 && t - busy > 900) return;                       // very slow device: draw only while something moves
     const ease = 1 - Math.exp(-dt * 6); mouse.sx = mix(mouse.sx, mouse.x, ease); mouse.sy = mix(mouse.sy, mouse.y, ease);

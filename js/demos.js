@@ -14,7 +14,7 @@ function plate(w, h, d, color, px, draw) {
   g.add(front); g.front = front; return g;
 }
 function word(text, w = 1, back = "#f6efe0", color = G.ink) {
-  return plate(w, .3, .04, back, 512, (x, W, H) => { x.fillStyle = back; x.fillRect(0, 0, W, H); x.fillStyle = color; x.textAlign = "center"; x.textBaseline = "middle"; let s = 100; do { s -= 4; x.font = `700 ${s}px Anek`; } while (x.measureText(text).width > W * .88); x.fillText(text, W / 2, H / 2 + s * .07); });
+  return plate(w * 1.22, .39, .05, back, 900, (x, W, H) => { x.fillStyle = back; x.fillRect(0, 0, W, H); x.fillStyle = color; x.textAlign = "center"; x.textBaseline = "middle"; let s = Math.floor(H * .74); do { s -= 4; x.font = `700 ${s}px Anek`; } while (x.measureText(text).width > W * .86); x.fillText(text, W / 2, H / 2 + s * .07); });
 }
 function rod(a, b, r, m) { const d = b.clone().sub(a), o = mesh(new THREE.CylinderGeometry(r, r, d.length(), 10), m); o.position.copy(a).add(b).multiplyScalar(.5); o.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize()); return o; }
 function badge(ok, r = .34) {
@@ -46,33 +46,33 @@ const demos = {
     [["a", "r1"], ["r1", "up"], ["r1", "low"], ["low", "r2"], ["r2", "b"]].forEach(([p, q]) => g.add(rod(P[p], P[q], .035, wire)));
     const half = P.up.clone().lerp(P.r2, .5), weak = mat(G.blue, .4), h1 = rod(P.up, half, .035, weak), h2 = rod(half, P.r2, .035, weak); g.add(h1, h2); const o1 = h1.position.clone(), o2 = h2.position.clone();
     ["r1", "up", "low", "r2"].forEach(k => { const r = new THREE.Group(); r.position.copy(P[k]); r.rotation.x = .75; r.add(mesh(new THREE.CylinderGeometry(.34, .34, .2, 36), mat(0x23668f, .45))); const t = mesh(new THREE.CircleGeometry(.33, 36).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: top, roughness: .5 }), 0, .103, 0, false); r.add(t); g.add(r); });
-    const pc = (p, name) => { const c = new THREE.Group(); c.position.copy(p); c.add(box(.1, .2, .06, mat(0x46525a), 0, -.3, 0), box(.36, .035, .2, mat(0x46525a), 0, -.4, 0)); c.add(plate(.66, .46, .06, 0x26353a, 256, (x, W, H) => { x.fillStyle = "#0f3b45"; x.fillRect(0, 0, W, H); x.fillStyle = "#cfeee6"; x.font = "700 74px Anek"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(name, W / 2, H / 2 + 6); })); g.add(c); return c; };
-    pc(P.a, "PC 1"); pc(P.b, "PC 2"); const ok = badge(true, .2); ok.position.set(2, .5, .1); g.add(ok);
-    const down = word("Link down", .95, "#ffcf66"); down.position.set(1.15, .72, .2); g.add(down);
+    const pc = (p, name) => { const c = new THREE.Group(); c.position.copy(p); c.add(box(.1, .2, .06, mat(0x46525a), 0, -.3, 0), box(.36, .035, .2, mat(0x46525a), 0, -.4, 0)); c.add(plate(.7, .5, .06, 0x8fa7a8, 256, (x, W, H) => { x.fillStyle = "#1a6470"; x.fillRect(0, 0, W, H); x.fillStyle = "#ffffff"; x.font = "700 80px Anek"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(name, W / 2, H / 2 + 6); })); g.add(c); return c; };
+    pc(P.a, "PC 1"); pc(P.b, "PC 2"); const A = V(-1.52, -.15, 0), B = V(1.52, -.15, 0), ok = badge(true, .22); ok.position.set(2.02, .42, .1); g.add(ok);
+    const down = word("Link down", .95, "#ffcf66"); down.position.set(1.12, .82, .1); g.add(down);
     const mail = letter(.4, 0xfff6e0); g.add(mail); const walk = (pts, k) => { const n = pts.length - 1, i = Math.min(n - 1, Math.floor(k * n)); at3(mail, pts[i], pts[i + 1], k * n - i); mail.position.z = .28; };
     return { group: g, still: 5.6, tick(t) {
       t %= 9; const broken = ease(seg(t, 3.6, 3.9)) * (1 - ease(seg(t, 8.5, 8.9)));
       weak.color.set(broken > .4 ? G.amber : G.blue); h1.position.copy(o1).add(V(-.13 * broken, .13 * broken, 0)); h2.position.copy(o2).add(V(.13 * broken, -.13 * broken, 0)); down.scale.setScalar(pop(broken));
-      const one = t < 4.2, k = one ? seg(t, .3, 2.9) : seg(t, 4.7, 7.5); walk(one ? [P.a, P.r1, P.up, P.r2, P.b] : [P.a, P.r1, P.low, P.r2, P.b], k);
+      const one = t < 4.2, k = one ? seg(t, .3, 2.9) : seg(t, 4.7, 7.5); walk(one ? [A, P.r1, P.up, P.r2, B] : [A, P.r1, P.low, P.r2, B], k);
       mail.visible = k > 0 && k < 1; ok.scale.setScalar(one ? pop(seg(t, 2.9, 3.2)) * (1 - seg(t, 3.9, 4.1)) + .0001 : pop(seg(t, 7.5, 7.8)) * (1 - seg(t, 8.7, 8.95)) + .0001);
     } };
   },
 
   // A phone scans the code, the student is checked in, and the certificate appears.
   attendx() {
-    const g = new THREE.Group(), qr = plate(1.75, 1.75, .07, G.bone, 512, qrArt); qr.position.set(-.85, 0, 0); g.add(qr);
+    const g = new THREE.Group(), qr = plate(1.75, 1.75, .07, G.bone, 512, qrArt); qr.position.set(-.95, 0, 0); g.add(qr);
     const screen = (draw) => paint(300, 560, (x, W, H) => { x.fillStyle = "#0f2f2b"; x.fillRect(0, 0, W, H); draw(x, W, H); });
     const find = screen((x, W, H) => { x.strokeStyle = "#ffcf66"; x.lineWidth = 12; [[40, 150, 1, 1], [W - 40, 150, -1, 1], [40, 400, 1, -1], [W - 40, 400, -1, -1]].forEach(([a, b, c, d]) => { x.beginPath(); x.moveTo(a + 54 * c, b); x.lineTo(a, b); x.lineTo(a, b + 54 * d); x.stroke(); }); x.fillStyle = "#fdf6e6"; x.font = "600 40px Anek"; x.textAlign = "center"; x.fillText("Scan the code", W / 2, 90); });
     const done = screen((x, W, H) => { x.fillStyle = "#2f9e7c"; x.beginPath(); x.arc(W / 2, 230, 84, 0, 7); x.fill(); x.strokeStyle = "#fff"; x.lineWidth = 20; x.lineCap = x.lineJoin = "round"; x.beginPath(); x.moveTo(108, 232); x.lineTo(140, 266); x.lineTo(196, 196); x.stroke(); x.fillStyle = "#fdf6e6"; x.font = "700 46px Anek"; x.textAlign = "center"; x.fillText("Checked in", W / 2, 400); });
-    const phone = new THREE.Group(); phone.add(box(1.02, 1.86, .1, mat(0x141b1d, .3, .4), 0, 0, 0)); const glass = mesh(new THREE.PlaneGeometry(.92, 1.72), new THREE.MeshBasicMaterial({ map: find, toneMapped: false }), 0, 0, .055, false); phone.add(glass); g.add(phone);
-    const beam = mesh(new THREE.PlaneGeometry(1.75, .07), new THREE.MeshBasicMaterial({ color: 0xffd98a, transparent: true, opacity: .9 }), -.85, 0, .06, false); g.add(beam);
+    const phone = new THREE.Group(); phone.add(box(1.02, 1.86, .1, mat(0x5d7174, .35, .3), 0, 0, 0)); const glass = mesh(new THREE.PlaneGeometry(.92, 1.72), new THREE.MeshBasicMaterial({ map: find, toneMapped: false }), 0, 0, .055, false); phone.add(glass); g.add(phone);
+    const beam = mesh(new THREE.PlaneGeometry(1.75, .07), new THREE.MeshBasicMaterial({ color: 0xffd98a, transparent: true, opacity: .9 }), -.95, 0, .06, false); g.add(beam);
     const paper = plate(2, 1.36, .05, 0xfdf6e6, 640, (x, W, H) => { x.fillStyle = "#fdf6e6"; x.fillRect(0, 0, W, H); x.strokeStyle = "#23786b"; x.lineWidth = 12; x.strokeRect(22, 22, W - 44, H - 44); x.fillStyle = G.ink; x.textAlign = "center"; x.font = "750 82px Anek"; x.fillText("Certificate", W / 2, 142); x.fillStyle = "#b9c9bf"; [[120, 400, 200], [160, 320, 246], [190, 260, 292]].forEach(([a, b, y]) => x.fillRect(a, y, b, 16)); });
     const seal = mesh(new THREE.CylinderGeometry(.16, .16, .05, 24).rotateX(Math.PI / 2), mat(G.sun, .35, .5), .68, -.42, .05); paper.add(seal); g.add(paper);
     return { group: g, still: 7, tick(t) {
       t %= 9.5; const come = ease(seg(t, .3, 1.3)), go = ease(seg(t, 3, 3.9)), cert = pop(seg(t, 4.6, 5.2)) * (1 - ease(seg(t, 8.8, 9.3)));
-      phone.position.set(1.9 - 1.65 * come + 1.05 * go, .1 * Math.sin(t * 2), .55); phone.rotation.set(0, .35 * come * (1 - go) - .18 * go, 0);
+      phone.position.set(2.1 - 1.1 * come + .3 * go, .04 * Math.sin(t * 2), .2); phone.rotation.set(0, -.3 * come * (1 - go), 0); qr.scale.setScalar(Math.max(.0001, 1 - ease(seg(t, 4.2, 4.7)) + ease(seg(t, 9.1, 9.5))));
       beam.visible = t > 1.4 && t < 3; beam.position.y = Math.sin((t - 1.4) * 5) * .78; const map = t > 2.9 && t < 9.3 ? done : find; if (glass.material.map !== map) glass.material.map = map;
-      paper.scale.setScalar(Math.max(.0001, cert)); paper.position.set(-.75, -.1 + cert * .1, .5); paper.rotation.z = -.05;
+      paper.scale.setScalar(Math.max(.0001, cert)); paper.position.set(-.8, 0, .1);
     } };
   },
 
@@ -90,9 +90,9 @@ const demos = {
     const plane = new THREE.Group(), w = mat(0xfdf6e6, .35), acc = mat(0xf0a63a, .4); plane.add(mesh(new THREE.CapsuleGeometry(.07, .36, 6, 14).rotateX(Math.PI / 2), w), box(.62, .022, .15, w, 0, 0, -.02), box(.24, .02, .08, w, 0, .02, .2), box(.02, .15, .1, acc, 0, .1, .2)); land.add(plane); plane.scale.setScalar(1.25); plane.up.set(0, 0, 1);
     const look = V(0, 0, 0), wp = V(0, 0, 0);
     return { group: g, still: 4, tick(t) {
-      t %= 9; pins.forEach((p, i) => { const k = seg(t, .2 + i * .35, .75 + i * .35), out = 1 - ease(seg(t, 8.5, 8.9)); p.position.copy(S[i]); p.position.z += (1 - k * k) * 1.6; p.scale.setScalar(Math.max(.0001, Math.min(1, k * 3) * out)); land.updateMatrixWorld(); wp.copy(S[i]).setZ(.62).applyMatrix4(land.matrix); p.userData.t.position.set(wp.x, wp.y + .5, wp.z); p.userData.t.scale.setScalar(Math.max(.0001, pop(seg(t, [1.5, 4, 6.8][i], [1.8, 4.3, 7.1][i])) * out)); });
+      t %= 9; pins.forEach((p, i) => { const k = seg(t, .2 + i * .35, .75 + i * .35), out = 1 - ease(seg(t, 8.5, 8.9)); p.position.copy(S[i]); p.position.z += (1 - k * k) * 1.6; p.scale.setScalar(Math.max(.0001, Math.min(1, k * 3) * out)); land.updateMatrixWorld(); wp.copy(S[i]).setZ(.12).applyMatrix4(land.matrix); p.userData.t.position.set(wp.x, wp.y - .62, wp.z + .12); p.userData.t.scale.setScalar(Math.max(.0001, pop(seg(t, [1.5, 4, 6.8][i], [1.8, 4.3, 7.1][i])) * out)); });
       const leg = t < 4.1 ? 0 : 1, k = ease(leg ? seg(t, 4.6, 6.7) : seg(t, 1.8, 3.9)); dots.forEach((d, i) => { d.count = Math.floor(16 * (i < leg ? 1 : i > leg ? 0 : k)); d.visible = d.count > 0 && t < 8.6; });
-      plane.visible = t > 1.5 && t < 8.6; arcs[leg].getPoint(k, plane.position); arcs[leg].getPoint(Math.min(1, k + .02), look); if (k >= .98) { arcs[leg].getPoint(.96, look); look.sub(plane.position).negate().add(plane.position); }
+      plane.visible = t > 1.7 && t < 8.6; arcs[leg].getPoint(k, plane.position); arcs[leg].getPoint(Math.min(1, k + .02), look); if (k >= .98) { arcs[leg].getPoint(.96, look); look.sub(plane.position).negate().add(plane.position); }
       const L = look.clone().applyMatrix4(land.matrixWorld), U = V(0, 0, 1).transformDirection(land.matrixWorld); plane.up.copy(U); plane.lookAt(L); plane.rotateY(Math.PI);
     } };
   },
@@ -100,16 +100,16 @@ const demos = {
   // A genuine box matches a record on the chain. A copy does not.
   detector() {
     const g = new THREE.Group(), steel = mat(0xb4c0bf, .3, .75), n = 5, blocks = [];
-    for (let i = 0; i < n; i++) { const m = mat(0x5a4a86, .45), b = box(.52, .52, .52, m, -1.9 + i * .95, 1.02, 0); b.rotation.set(.15, .3, 0); g.add(b); blocks.push(m); if (i) [0, 1].forEach(k => { const l = mesh(new THREE.TorusGeometry(.085, .024, 8, 20), steel, -2.42 + i * .95 + k * .11, 1.02, 0); l.scale.x = 1.3; l.rotation.x = k ? Math.PI / 2 : 0; g.add(l); }); }
+    for (let i = 0; i < n; i++) { const m = mat(0x8672c4, .45), b = box(.52, .52, .52, m, -1.9 + i * .95, 1.02, 0); b.rotation.set(.15, .3, 0); g.add(b); blocks.push(m); if (i) [0, 1].forEach(k => { const l = mesh(new THREE.TorusGeometry(.085, .024, 8, 20), steel, -2.42 + i * .95 + k * .11, 1.02, 0); l.scale.x = 1.3; l.rotation.x = k ? Math.PI / 2 : 0; g.add(l); }); }
     const parcel = (tint) => { const p = new THREE.Group(); p.add(box(1.2, 1.15, .95, mat(tint, .85), 0, 0, 0), box(.2, 1.16, .96, mat(0xe9d3a4, .7), .36, 0, 0)); const q = plate(.72, .72, .02, G.bone, 256, qrArt); q.position.set(-.16, -.02, .49); p.add(q); g.add(p); return p; };
     const real = parcel(0xb98a55), copy = parcel(0x9b8a74), yes = badge(true), no = badge(false), tYes = word("Genuine", .95), tNo = word("Not genuine", 1.2, "#ffcf66");
-    [yes, no].forEach(b => { b.position.set(1.05, -.5, .5); g.add(b); }); [tYes, tNo].forEach(b => { b.position.set(1.35, -1.05, .5); g.add(b); });
-    const ray = mesh(new THREE.CylinderGeometry(.03, .03, 1, 8), new THREE.MeshBasicMaterial({ color: 0xffd98a })); g.add(ray); const base = new THREE.Color(0x5a4a86), hot = new THREE.Color(0x4fc79f);
+    [yes, no].forEach(b => { b.position.set(1.45, -.5, .4); g.add(b); }); [tYes, tNo].forEach(b => { b.position.set(1.45, -1.12, .4); g.add(b); });
+    const ray = mesh(new THREE.CylinderGeometry(.03, .03, 1, 8), new THREE.MeshBasicMaterial({ color: 0xffd98a })); g.add(ray); const base = new THREE.Color(0x8672c4), hot = new THREE.Color(0x4fc79f);
     return { group: g, still: 3, tick(t) {
       t %= 9; const first = t < 4.5, s = first ? t : t - 4.5, x = -3.4 * (1 - ease(seg(s, 0, .8))) + 3.8 * ease(seg(s, 3.8, 4.4)), size = ease(seg(s, 0, .4)) * (1 - ease(seg(s, 4, 4.4))) + .0001;
       real.visible = first; copy.visible = !first; const p = first ? real : copy; p.position.set(x, -.75, 0); p.rotation.y = -.2; p.scale.setScalar(size);
       const scan = seg(s, 1, 2.4), i = Math.min(n - 1, Math.floor(scan * n)), target = first ? 3 : -1, hit = first && scan * n >= 3; ray.visible = s > 1 && (first ? s < 3.8 : s < 2.4);
-      const tx = -1.9 + (hit ? target : i) * .95; const a = V(x - .16, -.35, .5), b = V(tx, .8, .1), d = b.clone().sub(a); ray.position.copy(a).add(b).multiplyScalar(.5); ray.scale.y = d.length(); ray.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
+      const tx = -1.9 + (hit ? target : i) * .95; const a = V(x, -.17, 0), b = V(tx, .76, 0), d = b.clone().sub(a); ray.position.copy(a).add(b).multiplyScalar(.5); ray.scale.y = d.length(); ray.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
       blocks.forEach((m, k) => { m.color.copy(hit && k === target && s < 4 ? hot : base); if (s > 1 && s < 2.4 && k === i && !hit) m.color.lerp(new THREE.Color(0xffcf66), .55); });
       const on = pop(seg(s, first ? 2.1 : 2.5, first ? 2.4 : 2.8)) * (1 - ease(seg(s, 3.7, 4))) + .0001; [yes, tYes].forEach(o => o.scale.setScalar(first ? on : .0001)); [no, tNo].forEach(o => o.scale.setScalar(first ? .0001 : on));
     } };
@@ -151,10 +151,10 @@ const demos = {
   spam() {
     const g = new THREE.Group(), wall = (c) => mat(c, .7), bin = (x, c, name) => { const b = new THREE.Group(), m = wall(c); b.add(box(1.5, .06, .8, m, 0, -.42, 0), box(1.5, .85, .06, m, 0, 0, -.4), box(1.5, .7, .06, m, 0, -.08, .4), box(.06, .85, .8, m, -.75, 0, 0), box(.06, .85, .8, m, .75, 0, 0)); const t = word(name, 1.05); t.position.set(0, -.08, .46); b.add(t); b.position.set(x, -1.02, 0); g.add(b); };
     bin(-1.15, 0x23786b, "Normal"); bin(1.15, 0xd98a33, "Spam");
-    const gate = new THREE.Group(), glow = new THREE.MeshBasicMaterial({ color: 0xffd98a }); gate.add(mesh(new THREE.TorusGeometry(.72, .075, 12, 48), mat(0x2c8590, .4, .4)), mesh(new THREE.TorusGeometry(.63, .022, 8, 48), glow)); gate.rotation.x = Math.PI / 2 - .35; gate.position.y = .62; g.add(gate);
-    const list = [["See you|at 5 pm", 0], ["You won|a prize!", 1], ["Class is|at 10", 0], ["Free cash,|call now", 1]].map(([s, bad]) => { const l = letter(.98, 0xfdf6e6, s); g.add(l); return { l, bad }; });
+    const gate = new THREE.Group(), glow = new THREE.MeshBasicMaterial({ color: 0xffd98a }); gate.add(mesh(new THREE.TorusGeometry(.72, .075, 12, 48), mat(0x2c8590, .4, .4)), mesh(new THREE.TorusGeometry(.63, .022, 8, 48), glow)); gate.position.set(0, .68, -.25); g.add(gate);
+    const list = [["See you|at 5 pm", 0], ["You won|a prize!", 1], ["Class is|at 10", 0], ["Free cash,|call now", 1]].map(([s, bad]) => { const l = letter(1.02, 0xfdf6e6, s); g.add(l); return { l, bad }; });
     return { group: g, still: 2.2, tick(t) {
-      const each = 1.9, all = each * list.length; list.forEach(({ l, bad }, i) => { const s = (t - i * each + all * 9) % all, live = t > i * each && s < 3; l.visible = live; if (!live) return; const x = bad ? 1.15 : -1.15, fall = seg(s, 0, 1), move = seg(s, 1.25, 2.4), k = ease(move); l.position.set(x * k, 1.75 - 1.13 * ease(fall) + Math.sin(move * Math.PI) * .22 - 1.75 * k * k, .12 * (1 - k)); l.rotation.set(-.15, 0, (bad ? -1 : 1) * .3 * Math.sin(move * Math.PI)); l.scale.setScalar(ease(seg(s, 0, .3)) * (1 - .3 * k) * (1 - seg(s, 2.6, 2.9)) + .0001); });
+      const each = 1.9, all = each * list.length; list.forEach(({ l, bad }, i) => { const s = (t - i * each + all * 9) % all, live = t > i * each && s < 3; l.visible = live; if (!live) return; const x = bad ? 1.15 : -1.15, fall = seg(s, 0, 1), move = seg(s, 1.25, 2.4), k = ease(move); l.position.set(x * k, 1.12 - .44 * ease(fall) + Math.sin(move * Math.PI) * .12 - 1.75 * k * k, .25 * (1 - k)); l.rotation.set(-.15, 0, (bad ? -1 : 1) * .3 * Math.sin(move * Math.PI)); l.scale.setScalar(ease(seg(s, 0, .3)) * (1 - .3 * k) * (1 - seg(s, 2.6, 2.9)) + .0001); });
       const s = t % each, i = Math.floor(t / each) % list.length; glow.color.set(s > .9 && s < 1.6 ? (list[i].bad ? 0xf0a63a : 0x7fe0bd) : 0x35564f);
     } };
   },

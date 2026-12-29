@@ -1,4 +1,4 @@
-// Runs the page: the 3D shop, the scroll movement, the squat drawing and the copy button.
+// Runs the page: the 3D scenes, scrolling, the squat drawing and the copy button.
 (async () => {
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s) => document.querySelector(s);
@@ -9,7 +9,7 @@
     catch { e.target.textContent = "Please copy the address above"; }
   });
 
-  // ---------- BMRev drawing: a figure doing a squat, with its knee angle
+  // ---------- BMRev drawing
   {
     const cv = $("#pose"), x = cv.getContext("2d");
     let on = false;
@@ -29,7 +29,7 @@
       const skin = "rgba(255,243,214,.17)";
       path([hip, neck], 62, skin); path([hip, knee, ankle], 44, skin); path([heel, toe], 24, skin); path([neck, elbow, wrist], 28, skin);
       x.fillStyle = skin; x.beginPath(); x.arc(...head, 34, 0, 7); x.fill();
-      path([head, neck, hip, knee, ankle, heel, toe, ankle], 3.5, "#ffcf5c"); path([neck, elbow, wrist], 3.5, "#ffcf5c");
+      path([head, neck, hip, knee, ankle, heel, toe, ankle], 3.5, "#ffcf66"); path([neck, elbow, wrist], 3.5, "#ffcf66");
       const face = [[8, -6], [18, -8], [26, 2], [18, 14], [-14, -2]].map(f => [head[0] + f[0], head[1] + f[1]]);
       const hand = [[8, 8], [12, 0], [5, 12]].map(f => [wrist[0] + f[0], wrist[1] + f[1]]);
       x.fillStyle = "#fff6e0";
@@ -45,109 +45,118 @@
     watch.observe(cv); draw(0); addEventListener("resize", () => draw(performance.now()));
   }
 
-  // ---------- 3D scene
+  // ---------- 3D: a shop (first and last screen) and a turning table (projects)
+  const canvas = $("#scene");
   let renderer;
-  try { renderer = new THREE.WebGLRenderer({ canvas: $("#scene"), antialias: true, alpha: true, powerPreference: "high-performance" }); }
-  catch { document.body.classList.add("no3d"); return; }              // no 3D on this device: show the photo
-  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .92;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
-  await Promise.race([Promise.all([document.fonts.load("800 100px AnekSign", "শিহাব"), document.fonts.load("750 100px Anek", "Shihab")]).catch(() => {}), new Promise(r => setTimeout(r, 4000))]);
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" }); }
+  catch { document.body.classList.add("no3d"); return; }              // no 3D on this device: the text and photo still work
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;   // shadows are drawn once
+  await Promise.race([Promise.all([document.fonts.load("800 100px AnekSign", "শিহাব"), document.fonts.load("750 100px Anek", "Shihab")]).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
 
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(35, 1, .1, 60);
+  const camera = new THREE.PerspectiveCamera(35, 1, .5, 60), light = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); return l; };
   camera.position.z = 14;
-
-  // Soft panels of light that reflect in glass, brass and steel
+  let env;
   {
     const room = new THREE.Scene(), cube = new THREE.BoxGeometry(1, 1, 1);
     const panel = (color, power, p, s) => { const m = new THREE.Mesh(cube, new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power) })); m.position.set(...p); m.scale.set(...s); room.add(m); };
-    room.background = new THREE.Color(0x0a1f1d);
-    panel(0xffe2b8, 8, [0, 8, 2], [7, .2, 4]); panel(0xffa860, 5, [-8, 1, 4], [.2, 5, 4]); panel(0x79d8cf, 4, [8, 0, 2], [.2, 6, 4]); panel(0xffd9a0, 2.4, [0, 2, 9], [5, 3, .2]);
-    const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(room, .035).texture; pm.dispose();
+    room.background = new THREE.Color(0x0d2421);
+    panel(0xffe6c4, 8, [0, 8, 2], [7, .2, 4]); panel(0xffc890, 4.5, [-8, 1, 4], [.2, 5, 4]); panel(0x8fe0d4, 3.6, [8, 0, 2], [.2, 6, 4]); panel(0xffe2b4, 2.2, [0, 2, 9], [5, 3, .2]);
+    const pm = new THREE.PMREMGenerator(renderer); env = pm.fromScene(room, .035).texture; pm.dispose();
   }
-  const small0 = innerWidth <= 820;
-  const sun = new THREE.DirectionalLight(0xffe3bd, 2.0); sun.castShadow = true; sun.shadow.mapSize.setScalar(small0 ? 1024 : 2048);
-  Object.assign(sun.shadow.camera, { left: -7, right: 7, top: 7, bottom: -5, near: 1, far: 32 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; sun.shadow.radius = 5;
-  const rim = new THREE.DirectionalLight(0x63cfc3, .9); rim.position.set(8, 4, -4);
-  const stage = new THREE.PointLight(0xffe6c4, 0, 9, 1.4); scene.add(sun, sun.target, rim, stage);
+  const articles = [...document.querySelectorAll(".project")], ids = articles.map(a => a.id), names = $("#tags");
+  const hero = $(".hero"), projects = $("#projects"), contact = $("#contact");
 
-  const articles = [...document.querySelectorAll(".project")], shop = makeShop(articles.map(a => a.id)), g = shop.group;
-  scene.add(g);
-  const names = $("#tags"), jars = articles.map((el) => {
-    const { jar, home } = shop.jars[el.id]; scene.add(jar);
-    const tag = document.createElement("a"); tag.href = "#" + el.id; tag.textContent = el.dataset.short; names.append(tag);
-    return { el, jar, home, tag, w: 0 };
-  });
+  // Scene 1: the shop
+  const shopScene = new THREE.Scene(), shop = makeShop(ids), g = shop.group; shopScene.environment = env; shopScene.add(g);
+  const sun = light(0xffe6c6, 1.75, -4, 9, 11); sun.castShadow = true; sun.shadow.mapSize.setScalar(1024); sun.target.position.set(0, 2, 0);
+  Object.assign(sun.shadow.camera, { left: -5.5, right: 5.5, top: 5, bottom: -5, near: 1, far: 26 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = .035; sun.shadow.radius = 4;
+  g.add(sun, sun.target, light(0x74cfc3, .8, 8, 4, -4));
+  const tags = articles.map((el) => { const a = document.createElement("a"); a.href = "#" + el.id; a.textContent = el.dataset.short; names.append(a); return { a, home: shop.jars[el.id].home }; });
 
-  let W = 0, H = 0, small = false, view = 1;
-  const resize = () => {
-    W = innerWidth; H = document.documentElement.clientHeight; small = W <= 820;
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.6 : 1.75)); renderer.setSize(W, H, false);
-    camera.aspect = W / H; camera.updateProjectionMatrix(); view = 2 * 14 * Math.tan(17.5 * Math.PI / 180);
+  // Scene 2: the table. Its jars are made one by one after the first screen is ready.
+  const tableScene = new THREE.Scene(), table = makeTable(ids), T = table.group; tableScene.environment = env; tableScene.add(T, light(0xffe6c6, 1.9, -5, 8, 9), light(0x74cfc3, .9, 8, 3, -3));
+
+  let W = 0, H = 0, small = false, wide = 1, dpr = 1; const view = 2 * 14 * Math.tan(17.5 * Math.PI / 180);
+  const layout = () => {
+    W = innerWidth; H = document.documentElement.clientHeight; small = W <= 820; dpr = dpr || 1;
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5) * dpr); renderer.setSize(W, H, false);
+    camera.aspect = W / H; camera.updateProjectionMatrix(); wide = view * camera.aspect;
+    const s = small ? Math.min(.98, wide / 7.5) : Math.min(1.16, wide / 13.9);
+    g.scale.setScalar(s); g.userData.s = s; g.userData.top = view * .5 - 5.75 * s - .75; g.userData.low = small ? -view * .5 + (H > 700 ? .5 : .05) : -2.98 * s;
+    g.position.set(small ? 0 : wide * .5 - 4.25 * s, g.userData.low, 0);
+    const k = small ? Math.min(.92, wide / 5.4) : Math.min(1.5, wide / 12);
+    T.scale.setScalar(k); T.position.set(small ? 0 : wide * .228, small ? view * .13 : -1.5, 0); T.rotation.x = small ? .3 : .24;
+    names.style.display = small ? "none" : ""; seen = "";
   };
-  addEventListener("resize", resize); resize();
+  let seen = ""; layout(); let wait; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(layout, 80); });
 
   const mix = (a, b, t) => a + (b - a) * t, soft = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
-  const now = { x: 0, y: 0, z: 0, s: 1, turn: -.16, first: true }, mouse = { x: 0, y: 0, sx: 0, sy: 0 };
-  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mouse.x = e.clientX / W - .5; mouse.y = e.clientY / H - .5; } });
-  const point = new THREE.Vector3(), hero = $(".hero"), contact = $("#contact"), research = $("#research"), skills = $("#skills");
-  let last = 0, clock = 0, count = 0;
+  const mouse = { x: 0, y: 0, sx: 0, sy: 0 }, point = new THREE.Vector3(), white = new THREE.Color(0xffdf9a), dark = new THREE.Color(0x8a5a22);
+  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mouse.x = e.clientX / W - .5; mouse.y = e.clientY / H - .5; } }, { passive: true });
 
+  function drawShop(clock, last) {
+    const u = g.userData; g.position.y = small && last ? u.top : u.low;
+    g.rotation.set(.02 + mouse.sy * .035, (small ? -.1 : -.2) + mouse.sx * .14, 0);
+    shop.mill.userData.tick(clock); shop.man.userData.tick(clock, last ? 1 : soft(1.6 - Math.abs(clock - 2.4)), mouse.sx, mouse.sy);
+    shop.beam.rotation.z = Math.sin(clock * .9) * .07; shop.pans.forEach(p => p.rotation.z = -shop.beam.rotation.z);
+    const step = Math.floor(clock * 2.4); if (step !== u.step) { u.step = step; for (let i = 0; i < shop.bulbs.count; i++) shop.bulbs.setColorAt(i, (step + i) % 3 ? white : dark); shop.bulbs.instanceColor.needsUpdate = true; }
+    for (const c of shop.cables) c.curve.getPoint((clock * c.speed + c.off) % 1, c.pulse[0].position);
+    if (!small) {
+      const key = [g.rotation.x.toFixed(4), g.rotation.y.toFixed(4), W, H].join();
+      if (key !== seen) { seen = key; g.updateMatrixWorld(); tags.forEach(t => { point.set(t.home.x, t.home.y - .13, t.home.z + .27).applyMatrix4(g.matrixWorld).project(camera); t.a.style.transform = `translate(${((point.x + 1) / 2 * W).toFixed(1)}px,${((1 - point.y) / 2 * H).toFixed(1)}px) translate(-50%,-50%)`; }); }
+    }
+    renderer.render(shopScene, camera);
+  }
+
+  let turn = 0, started = false;
+  function drawTable(clock, dt) {
+    // Which project is on the screen? Rest on each one, then turn to the next.
+    const top = projects.getBoundingClientRect().top; let at = 0;
+    articles.forEach((el, i) => { const r = el.getBoundingClientRect(), mid = small ? H * .75 : H * .5, k = (mid - r.top) / r.height; if (k >= 0) at = i + Math.min(1, k); });
+    at = Math.min(ids.length - 1, Math.max(0, at - .5)); const whole = Math.floor(at), goal = whole + soft((at - whole - .22) / .56);
+    turn = started && !calm ? mix(turn, goal, 1 - Math.exp(-dt * 9)) : goal; started = true;
+    const step = Math.PI * 2 / ids.length; T.rotation.y = 0; T.rotation.order = "XYZ"; spin.rotation.y = -turn * step + mouse.sx * .1 + Math.sin(clock * .5) * .02;
+    table.jars.forEach((j, i) => {
+      if (!j.jar) return; let d = Math.abs(i - turn); d = Math.min(d, ids.length - d); const near = soft(1 - d);
+      const s = 1.55 + near * .5; j.jar.scale.setScalar(s); j.jar.position.y = .02 + near * .05; j.jar.rotation.y = near * ((small ? 0 : -.22) + Math.sin(clock * .6) * .12);
+      j.jar.userData.grains && (j.jar.userData.grains.visible = d < 1.9);
+      j.plug.position.y = j.end.y + near * .44; j.plug.visible = true;
+    });
+    table.pulses.forEach((p, i) => p.curve.getPoint((clock * .35 + i * .29) % 1, p.dot.position));
+    table.leds.forEach((l, i) => l.visible = Math.sin(clock * 7 + i * 2.1) > -.4);
+    renderer.render(tableScene, camera);
+  }
+  const spin = new THREE.Group(); while (T.children.length) spin.add(T.children[0]); T.add(spin);
+
+  // Quality control: if the device is slow, draw fewer pixels
+  let slow = 0, count = 0, last = 0, clock = 0, shown = false, rest = false, moved = "", busy = 0;
   function frame(t) {
     requestAnimationFrame(frame);
-    if (document.hidden) return;
-    const dt = Math.min(.05, (t - last) / 1000 || 0); last = t; if (!calm) clock += dt;
-
-    // Where are we on the page?
-    if (research.getBoundingClientRect().top < 0 && skills.getBoundingClientRect().bottom > H) { names.style.display = "none"; return; }   // scene fully covered
-    names.style.display = "";
-    const out = soft(1 - (hero.getBoundingClientRect().bottom - H * .35) / (H * .6)), end = soft(1.15 - contact.getBoundingClientRect().top / H);
-    const wide = view * camera.aspect, ease = now.first ? 1 : 1 - Math.exp(-dt * 5); now.first = false;
-    mouse.sx = mix(mouse.sx, mouse.x, ease); mouse.sy = mix(mouse.sy, mouse.y, ease);
-
-    const s = small ? Math.min(.98, wide / 7.5) : Math.min(1.16, wide / 13.9);
-    const home = small ? { x: 0, y: -view * .5 + (H > 700 ? .5 : .05), z: 0, s, turn: -.1 } : { x: wide * .5 - 4.25 * s, y: -2.98 * s, z: 0, s, turn: -.2 };
-    const away = small ? { x: 0, y: .4, z: -7, s: .95, turn: .12 } : { x: wide * .27, y: -4.1, z: -7.5, s: 1.45, turn: -.34 };
-    const finish = small ? { ...home, y: view * .5 - 5.75 * s - .75 } : home;
-    for (const k of ["x", "y", "z", "s", "turn"]) now[k] = mix(now[k], mix(mix(home[k], away[k], out), finish[k], end), ease);
-    g.position.set(now.x, now.y, now.z); g.scale.setScalar(now.s); g.rotation.y = now.turn + mouse.sx * .16; g.rotation.x = mouse.sy * .04 + .02; g.updateMatrixWorld();
-    const far = out * (1 - end), dim = 1 - far * .62;
-    sun.intensity = 1.75 * dim; rim.intensity = .9 * dim + far * .5; sun.position.set(now.x - 4, now.y + 9, now.z + 11); sun.target.position.set(now.x, now.y + 2, now.z);
-    shop.lamps.forEach((l, i) => { l.userData.light.intensity = 7 * now.s * dim; l.rotation.z = Math.sin(clock * .8 + i * 2) * .035; });
-    shop.mill.userData.tick(clock); shop.man.userData.tick(clock, end, mouse.sx, mouse.sy);
-    shop.beam.rotation.z = Math.sin(clock * .9) * .07; shop.pans.forEach(p => p.rotation.z = -shop.beam.rotation.z);
-    shop.bulbs.forEach((b, i) => b.material.color.setHex((Math.floor(clock * 2.4) + i) % 3 ? 0xffdf9a : 0x9a5a1e));
-    for (const c of shop.cables) for (const p of c.pulse) {
-      const u = (clock * c.speed + c.off + p.userData.k * .5) % 1; c.curve.getPoint(u, p.position); if (u < .06 || u > .94) c.led.material.color.setHex(0xffd23a); else if (p.userData.k) c.led.material.color.setHex(0x7dffb0);
-    }
-
-    // Jars: on the shelf, or in front when their project is on the screen
-    let most = 0;
-    for (const p of jars) {
-      const r = p.el.getBoundingClientRect(), d = small ? (r.top - H * .02) / (H * .62) : (r.top + r.height / 2 - H / 2) / (H * .72);
-      p.w = mix(p.w, soft(1.25 * (1 - Math.abs(d))), calm ? 1 : 1 - Math.exp(-dt * 7)); most = Math.max(most, p.w);
-      point.copy(p.home).applyMatrix4(g.matrixWorld);
-      const big = small ? Math.min(2.9, wide * .66) : Math.min(4.7, wide * .32);
-      const sx = small ? 0 : wide * .24, sy = small ? view * .2 - big * .42 : -big * .42;
-      const lift = Math.sin(p.w * Math.PI) * .5;
-      p.jar.position.set(mix(point.x, sx, p.w), mix(point.y, sy, p.w) + lift + (small ? 0 : -d * 1.1 * p.w), mix(point.z, 2, p.w));
-      p.jar.scale.setScalar(mix(now.s, big, p.w));
-      p.jar.rotation.set(p.w * .13 + mouse.sy * p.w * .2, mix(g.rotation.y, (small ? 0 : -.32) + Math.sin(clock * .45) * .3 + mouse.sx * .5, p.w), -p.w * .05);
-      p.jar.userData.led.material.color.setHex(Math.sin(clock * 9 + p.home.x * 4) > .2 ? 0x7dffb0 : 0x1f6b48);
-
-      const show = Math.max(1 - out * 2.2, end * 2 - 1);
-      if (show > 0 && !small) {
-        point.set(p.home.x, p.home.y - .13, p.home.z + .27).applyMatrix4(g.matrixWorld).project(camera);
-        p.tag.style.transform = `translate(${(point.x + 1) / 2 * W}px,${(1 - point.y) / 2 * H}px) translate(-50%,-50%)`; p.tag.style.opacity = show; p.tag.style.visibility = "visible";
-      } else p.tag.style.visibility = "hidden";
-    }
-    stage.position.set((small ? 0 : wide * .24) - 2.4, 1.6, 6); stage.intensity = most * 26;
-    if (count++ < 4 || count % 3 === 0) renderer.shadowMap.needsUpdate = true;
-    renderer.render(scene, camera);
+    if (document.hidden) { last = t; return; }
+    const gap = t - last; last = t; const dt = Math.min(.05, gap / 1000 || 0); if (!calm) clock += dt;
+    const inHero = hero.getBoundingClientRect().bottom > 0, p = projects.getBoundingClientRect(), inTable = p.top < H && p.bottom > 0, inEnd = contact.getBoundingClientRect().top < H;
+    names.style.visibility = (inHero || inEnd) && shown ? "visible" : "hidden";
+    if (!inHero && !inTable && !inEnd) return;                        // a plain section covers the 3D: rest
+    if (gap < 1000) { slow += gap > 24 ? 1 : -.5; slow = Math.max(0, slow); if (++count > 40 && slow > 30) { slow = 0; if (dpr > .7) { dpr *= .82; layout(); } else rest = true; } }
+    const now = scrollY + "|" + mouse.x + mouse.y; if (now !== moved) { moved = now; busy = t; }
+    if (rest && shown && t - busy > 900) return;                       // very slow device: draw only while something moves
+    const ease = 1 - Math.exp(-dt * 6); mouse.sx = mix(mouse.sx, mouse.x, ease); mouse.sy = mix(mouse.sy, mouse.y, ease);
+    if (inTable && !inHero && (p.bottom > H * .5 || !inEnd)) drawTable(clock, dt); else drawShop(clock, inEnd && !inHero);
+    if (!shown) { shown = true; canvas.classList.add("ready"); later(0); }
   }
-  requestAnimationFrame(frame);
+  // Fill the table while the visitor reads the first screen, one jar at a time so nothing freezes
+  function later(i) {
+    if (i >= ids.length) { renderer.compile(tableScene, camera); return; }
+    setTimeout(() => { const j = table.jars[i]; j.jar = makeJar(j.id); j.holder.add(j.jar); later(i + 1); }, i ? 60 : 500);
+  }
+  renderer.shadowMap.needsUpdate = true; requestAnimationFrame(frame);
 
-  // Click or tap a jar in the 3D scene
-  const ray = new THREE.Raycaster(), at = new THREE.Vector2();
-  const hit = (e) => { if (e.target.closest("a, button") || scrollY > H * .5) return null; at.set(e.clientX / W * 2 - 1, 1 - e.clientY / H * 2); ray.setFromCamera(at, camera); return jars.find(p => ray.intersectObject(p.jar, true).length); };
-  addEventListener("click", (e) => { const p = hit(e); if (p) p.el.scrollIntoView({ behavior: calm ? "auto" : "smooth" }); });
+  // Click or tap a jar on the shelf
+  const ray = new THREE.Raycaster(), spot = new THREE.Vector2();
+  addEventListener("click", (e) => {
+    if (e.target.closest("a, button") || scrollY > H * .5) return;
+    spot.set(e.clientX / W * 2 - 1, 1 - e.clientY / H * 2); ray.setFromCamera(spot, camera);
+    const id = ids.find(id => ray.intersectObject(shop.jars[id].jar, true).length); if (id) document.getElementById(id).scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+  });
 })();

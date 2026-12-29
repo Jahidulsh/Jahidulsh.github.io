@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md. Jahidul Islam Shihab</title>
-<meta name="claude:search" content="Personal portfolio website of a computer science engineer. A dark 3D scene shows a spice shop at night, where eight projects are jars on the shelves, each wired to one network switch, and a shopkeeper stands behind the counter. Scrolling brings each jar forward, then research with an accuracy chart, skills, education and contact details.">
+<meta name="claude:search" content="Personal portfolio website of a computer science engineer. A dark 3D scene shows a spice shop at night, where eight projects are jars wired to one network switch. After a portrait and an about section, a round table turns to show each project jar, then research with an accuracy chart, skills, education and contact details.">
 <meta name="description" content="Networking, software and databases. The projects and research of Md. Jahidul Islam Shihab, Dhaka.">
 <meta property="og:title" content="Md. Jahidul Islam Shihab">
 <meta property="og:description" content="Networking, software and databases. The projects and research of Md. Jahidul Islam Shihab, Dhaka.">
@@ -21,6 +21,7 @@
 
 <nav aria-label="Main"><div class="wrap">
   <a class="me" href="#top">Jahidul Islam Shihab</a>
+  <a href="#about">About</a>
   <a href="#projects">Projects</a>
   <a href="#research">Research</a>
   <a href="#skills">Skills</a>
@@ -37,7 +38,25 @@
     <p class="about">I work on networks, on web and mobile apps, and on the databases behind them. Every jar on the shelf is one of my projects, and each one is wired to the same network. Choose a jar to open it.</p>
     <div class="row"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="cv.pdf">Download CV</a></div>
     <p class="open">Open to engineering jobs, internships and M.Sc. study. Based in Dhaka, Bangladesh.</p>
-  </div></div><img class="fallback" src="assets/photo.jpg" alt="Md. Jahidul Islam Shihab in a navy suit and glasses"></header>
+  </div></div></header>
+
+  <section id="about"><div class="wrap">
+    <div class="portrait">
+      <svg viewBox="0 0 520 600" aria-hidden="true"><path class="arch" d="M40 600V270a220 220 0 0 1 440 0v330z"/></svg>
+      <img src="assets/shihab.webp" width="720" height="960" alt="Md. Jahidul Islam Shihab in a navy suit and round glasses">
+    </div>
+    <div class="text">
+      <h2>About me</h2>
+      <p class="lead">I am completing a B.Sc. in Computer Science and Engineering at BUBT in Dhaka, with a major in Computer Networking.</p>
+      <dl>
+        <div><dt>Networks</dt><dd>In my labs I planned addresses, configured routing and set up services such as DHCP, DNS and NAT.</dd></div>
+        <div><dt>Databases</dt><dd>In team projects I usually build the database, in MySQL or SQLite.</dd></div>
+        <div><dt>Software</dt><dd>I also work on the frontend and backend, with Flutter, Flask and FastAPI.</dd></div>
+        <div><dt>Research</dt><dd>I take part in studies on malware images and body movement.</dd></div>
+      </dl>
+      <div class="row"><a class="btn main" href="cv.pdf">Download CV</a><a class="btn" href="https://www.linkedin.com/in/jahidulislamshihab">LinkedIn</a><a class="btn" href="https://github.com/Jahidulsh">GitHub</a></div>
+    </div>
+  </div></section>
 
   <section id="projects" aria-label="Projects">
     <article class="project" id="network-labs" data-short="Network labs">
@@ -128,7 +147,7 @@
           <div><dt>Result</dt><dd>96.5% accuracy on 1,034 test messages</dd></div>
           <div><dt>Built with</dt><dd>Python, scikit-learn, TF-IDF, Naive Bayes</dd></div>
         </dl>
-        <p class="note">This jar holds 1,034 seeds, one for each test message. The 36 red ones are the messages the model got wrong.</p>
+        <p class="note">This jar holds 1,034 seeds, one for each test message. The 36 blue ones are the messages the model got wrong.</p>
         <div class="row"><a class="btn" href="https://github.com/Jahidulsh/ai-course-project">View the code</a></div>
       </div></div>
     </article>
@@ -160,12 +179,12 @@
       </div>
       <div class="chart">
         <p><b>ResNet-50 was the most accurate on both datasets</b></p>
-        <div class="key"><span style="--c:var(--turmeric)">MaleVis</span><span style="--c:var(--bone)">Malimg</span></div>
-          <div class="bar"><b>ResNet-50</b><div class="t" style="--c:var(--turmeric)"><i style="width:72.8%"></i>93.38%</div><div class="t" style="--c:var(--bone)"><i style="width:76.6%"></i>98.20%</div></div>
-          <div class="bar"><b>ViT</b><div class="t" style="--c:var(--turmeric)"><i style="width:66.6%"></i>85.36%</div><div class="t" style="--c:var(--bone)"><i style="width:71.3%"></i>91.38%</div></div>
-          <div class="bar"><b>ViM</b><div class="t" style="--c:var(--turmeric)"><i style="width:66.0%"></i>84.59%</div><div class="t" style="--c:var(--bone)"><i style="width:75.6%"></i>96.94%</div></div>
-          <div class="bar"><b>MambaVision</b><div class="t" style="--c:var(--turmeric)"><i style="width:65.4%"></i>83.86%</div><div class="t" style="--c:var(--bone)"><i style="width:75.6%"></i>96.87%</div></div>
-          <div class="bar"><b>Mamba</b><div class="t" style="--c:var(--turmeric)"><i style="width:35.3%"></i>45.31%</div><div class="t" style="--c:var(--bone)"><i style="width:30.6%"></i>39.18%</div></div>
+        <div class="key"><span style="--c:var(--turmeric)">MaleVis</span><span style="--c:var(--leaf)">Malimg</span></div>
+          <div class="bar"><b>ResNet-50</b><div class="t" style="--c:var(--turmeric)"><i style="width:72.8%"></i>93.38%</div><div class="t" style="--c:var(--leaf)"><i style="width:76.6%"></i>98.20%</div></div>
+          <div class="bar"><b>ViT</b><div class="t" style="--c:var(--turmeric)"><i style="width:66.6%"></i>85.36%</div><div class="t" style="--c:var(--leaf)"><i style="width:71.3%"></i>91.38%</div></div>
+          <div class="bar"><b>ViM</b><div class="t" style="--c:var(--turmeric)"><i style="width:66.0%"></i>84.59%</div><div class="t" style="--c:var(--leaf)"><i style="width:75.6%"></i>96.94%</div></div>
+          <div class="bar"><b>MambaVision</b><div class="t" style="--c:var(--turmeric)"><i style="width:65.4%"></i>83.86%</div><div class="t" style="--c:var(--leaf)"><i style="width:75.6%"></i>96.87%</div></div>
+          <div class="bar"><b>Mamba</b><div class="t" style="--c:var(--turmeric)"><i style="width:35.3%"></i>45.31%</div><div class="t" style="--c:var(--leaf)"><i style="width:30.6%"></i>39.18%</div></div>
         <p class="small">Test accuracy, one training run per model. ViM and MambaVision ran with substitute backbones.</p>
       </div>
     </div>
@@ -213,7 +232,6 @@
 </main>
 <footer><div class="wrap">Md. Jahidul Islam Shihab, Dhaka, Bangladesh</div></footer>
 
-<script src="js/photo.js"></script>
 <script src="js/three.min.js"></script>
 <script src="js/shop.js"></script>
 <script src="js/main.js"></script>

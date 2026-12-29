@@ -52,7 +52,7 @@
   catch { document.body.classList.add("no3d"); return; }              // no 3D on this device: the text and photo still work
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .95;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;   // shadows are drawn once
-  await Promise.race([Promise.all([document.fonts.load("800 100px AnekSign", "শিহাব"), document.fonts.load("750 100px Anek", "Shihab")]).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
+  await Promise.race([Promise.all([document.fonts.load("800 100px AnekSign", "সিহাব"), document.fonts.load("750 100px Anek", "Shihab")]).catch(() => {}), new Promise(r => setTimeout(r, 2500))]);
 
   const camera = new THREE.PerspectiveCamera(35, 1, .5, 60), light = (c, i, x, y, z) => { const l = new THREE.DirectionalLight(c, i); l.position.set(x, y, z); return l; };
   camera.position.z = 14;
@@ -67,33 +67,53 @@
   const articles = [...document.querySelectorAll(".project")], ids = articles.map(a => a.id), names = $("#tags");
   const hero = $(".hero"), projects = $("#projects"), contact = $("#contact");
 
+  let waiting = -1;                                                    // a jar that opens when the table has turned to it
+
   // Scene 1: the shop
   const shopScene = new THREE.Scene(), shop = makeShop(ids), g = shop.group; shopScene.environment = env; shopScene.add(g);
   const sun = light(0xffe6c6, 1.75, -4, 9, 11); sun.castShadow = true; sun.shadow.mapSize.setScalar(1024); sun.target.position.set(0, 2, 0);
   Object.assign(sun.shadow.camera, { left: -5.5, right: 5.5, top: 5, bottom: -5, near: 1, far: 26 }); sun.shadow.bias = -.0008; sun.shadow.normalBias = .035; sun.shadow.radius = 4;
   g.add(sun, sun.target, light(0x74cfc3, .8, 8, 4, -4));
-  const tags = articles.map((el) => { const a = document.createElement("a"); a.href = "#" + el.id; a.textContent = el.dataset.short; names.append(a); return { a, home: shop.jars[el.id].home }; });
+  const tags = articles.map((el) => { const a = document.createElement("a"); a.href = "#" + el.id; a.textContent = el.dataset.short; a.addEventListener("click", () => { waiting = ids.indexOf(el.id); }); names.append(a); return { a, home: shop.jars[el.id].home }; });
 
   // Scene 2: the table. Its jars are made one by one after the first screen is ready.
   const tableScene = new THREE.Scene(), table = makeTable(ids), T = table.group; tableScene.environment = env; tableScene.add(T, light(0xffe6c6, 1.9, -5, 8, 9), light(0x74cfc3, .9, 8, 3, -3));
+  // The stage above the table, where the project scene plays
+  const stage = new THREE.Group(), built = {}; stage.visible = false; tableScene.add(stage);
+  const veil = new THREE.Sprite(new THREE.SpriteMaterial({ map: paint(256, 256, (x) => { const q = x.createRadialGradient(128, 128, 0, 128, 128, 128); q.addColorStop(0, "rgba(9,34,31,.97)"); q.addColorStop(.62, "rgba(9,34,31,.93)"); q.addColorStop(1, "rgba(9,34,31,0)"); x.fillStyle = q; x.fillRect(0, 0, 256, 256); }), transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); veil.renderOrder = 1; veil.visible = false; tableScene.add(veil);
+  const say = $("#caption"), buttons = articles.map((el, i) => { const b = el.querySelector(".open-jar"); b.hidden = false; b.addEventListener("click", () => toggle(i)); return b; });
+  let open = -1, lift = 0, played = 0, current = 0;
+  function toggle(i, ready) {
+    if (open === i) { shut(); return; }
+    const away = small && !ready && Math.abs(articles[i].getBoundingClientRect().top) > H * .18;      // on a phone the scene is above the text
+    if (away || i !== current || Math.abs(turn - i) > .12) { waiting = i; articles[i].scrollIntoView({ behavior: calm ? "auto" : "smooth" }); return; }
+    shut(); if (!table.jars[i].jar) { waiting = i; return; }
+    const id = ids[i]; if (!built[id]) { built[id] = { demo: demos[id](), burst: makeBurst(id) }; stage.add(built[id].demo.group, built[id].burst.mesh); }
+    for (const k in built) built[k].demo.group.visible = built[k].burst.mesh.visible = k === id;
+    built[id].demo.reset?.(); open = i; played = 0; lift = 0; waiting = -1; say.textContent = articles[i].dataset.say; buttons[i].textContent = "Close the jar"; buttons[i].setAttribute("aria-expanded", "true");
+  }
+  function shut() { if (open < 0) return; busy = last; buttons[open].textContent = "Open the jar"; buttons[open].setAttribute("aria-expanded", "false"); open = -1; say.classList.remove("on"); }
 
   let W = 0, H = 0, small = false, wide = 1, dpr = 1; const view = 2 * 14 * Math.tan(17.5 * Math.PI / 180);
   const layout = () => {
     W = innerWidth; H = document.documentElement.clientHeight; small = W <= 820; dpr = dpr || 1;
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5) * dpr); renderer.setSize(W, H, false);
-    camera.aspect = W / H; camera.updateProjectionMatrix(); wide = view * camera.aspect;
+    camera.aspect = W / H; camera.updateProjectionMatrix(); camera.updateMatrixWorld(); wide = view * camera.aspect;
     const s = small ? Math.min(.98, wide / 7.5) : Math.min(1.16, wide / 13.9);
     g.scale.setScalar(s); g.userData.s = s; g.userData.top = view * .5 - 5.75 * s - .75; g.userData.low = small ? -view * .5 + (H > 700 ? .5 : .05) : -2.98 * s;
     g.position.set(small ? 0 : wide * .5 - 4.25 * s, g.userData.low, 0);
     const k = small ? Math.min(.92, wide / 5.4) : Math.min(1.5, wide / 12);
-    T.scale.setScalar(k); T.position.set(small ? 0 : wide * .228, small ? view * .13 : -1.5, 0); T.rotation.x = small ? .3 : .24;
+    T.scale.setScalar(k); T.position.set(small ? 0 : wide * .228, small ? view * .13 : -1.5, 0); T.userData.y = T.position.y; T.rotation.x = small ? .3 : .24;
+    { const S = stage.userData, near = 11.4 / 14; S.z = 2.6; S.x = T.position.x * near; S.s = small ? Math.min(.8, wide * near / 5.05, H * .0009) : Math.min(1.06, wide * near / 12.2); S.y = small ? view * near * (.5 - 88 / H) - 1.5 * S.s : .93; S.from = small ? .2 : -1.6; say.style.left = small ? "" : ((S.x / (wide * near) + .5) * W).toFixed(0) + "px"; }
     names.style.display = small ? "none" : ""; seen = "";
   };
   let seen = ""; layout(); let wait; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(layout, 80); });
 
   const mix = (a, b, t) => a + (b - a) * t, soft = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
   const mouse = { x: 0, y: 0, sx: 0, sy: 0 }, point = new THREE.Vector3(), white = new THREE.Color(0xffdf9a), dark = new THREE.Color(0x8a5a22);
-  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mouse.x = e.clientX / W - .5; mouse.y = e.clientY / H - .5; } }, { passive: true });
+  addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mouse.x = e.clientX / W - .5; mouse.y = e.clientY / H - .5; }
+    const S = stage.userData, x = (e.clientX / W - .5) * wide * 11.4 / 14 - S.x; if (open >= 0 && (Math.abs(x) < 2.6 * S.s)) { play.world = x; play.time = performance.now(); }
+    if (e.pointerType === "mouse") canvas.parentNode.style.cursor = overJar(e) >= 0 ? "pointer" : ""; }, { passive: true });
 
   function drawShop(clock, last) {
     const u = g.userData; g.position.y = small && last ? u.top : u.low;
@@ -101,6 +121,7 @@
     shop.mill.userData.tick(clock); shop.man.userData.tick(clock, last ? 1 : soft(1.6 - Math.abs(clock - 2.4)), mouse.sx, mouse.sy);
     shop.beam.rotation.z = Math.sin(clock * .9) * .07; shop.pans.forEach(p => p.rotation.z = -shop.beam.rotation.z);
     const step = Math.floor(clock * 2.4); if (step !== u.step) { u.step = step; for (let i = 0; i < shop.bulbs.count; i++) shop.bulbs.setColorAt(i, (step + i) % 3 ? white : dark); shop.bulbs.instanceColor.needsUpdate = true; }
+    const sp = calm ? 0 : Math.floor(clock / 2.6); if (sp !== u.sp) { u.sp = sp; shop.write(sp); }
     for (const c of shop.cables) c.curve.getPoint((clock * c.speed + c.off) % 1, c.pulse[0].position);
     if (!small) {
       const key = [g.rotation.x.toFixed(4), g.rotation.y.toFixed(4), W, H].join();
@@ -109,7 +130,7 @@
     renderer.render(shopScene, camera);
   }
 
-  let turn = 0, started = false;
+  let turn = 0, started = false, shownJar = 0; const play = { at: 0, world: 0, time: -1e9, play: false };
   function drawTable(clock, dt) {
     // Which project is on the screen? Rest on each one, then turn to the next.
     const top = projects.getBoundingClientRect().top; let at = 0;
@@ -123,6 +144,19 @@
       j.jar.userData.grains && (j.jar.userData.grains.visible = d < 1.9);
       j.plug.position.y = j.end.y + near * .44; j.plug.visible = true;
     });
+    // Open jar: the table goes down, the lid opens and the scene grows out of the jar
+    current = Math.round(goal); if (open >= 0 && Math.abs(goal - open) > .3) shut();
+    if (waiting >= 0 && open < 0 && Math.abs(turn - waiting) < .06 && Math.abs(goal - waiting) < .06) toggle(waiting, true);
+    const live = open >= 0; lift = calm ? +live : mix(lift, live ? 1 : 0, 1 - Math.exp(-dt * (live ? 4.5 : 9))); if (live && lift > .995) lift = 1; if (!live && lift < .005) lift = 0;
+    T.position.y = T.userData.y - lift * (small ? .55 : 1.5); stage.visible = veil.visible = lift > 0;
+    table.jars.forEach((j, i) => { const cap = j.jar && j.jar.userData.cap; if (!cap) return; const k = i === open || (open < 0 && i === shownJar) ? soft(lift * 1.5) : 0; cap.rotation.x = -2.75 * k; if (k) j.plug.position.y += .5 * k; });
+    if (live) shownJar = open;
+    if (lift > 0) {
+      const it = built[ids[shownJar]], k = soft((lift - .12) / .8), S = stage.userData; if (live) played += dt; busy = last;
+      stage.position.set(S.x, mix(S.from, S.y, k), S.z); stage.scale.setScalar(Math.max(.001, S.s * k)); stage.rotation.set(.05 + mouse.sy * .12, (small ? -.08 : -.16) + mouse.sx * .3, 0);
+      veil.material.opacity = k; veil.position.set(S.x, S.y, S.z - 1.5); veil.scale.set(S.s * 8, S.s * 6, 1);
+      play.at = play.world / S.s; play.play = performance.now() - play.time < 2500; it.demo.tick(calm ? it.demo.still : Math.max(0, played - .45), calm && !play.play ? 0 : dt, play); it.burst.tick(calm ? 9 : played); say.classList.toggle("on", live && k > .8);
+    }
     table.pulses.forEach((p, i) => p.curve.getPoint((clock * .35 + i * .29) % 1, p.dot.position));
     table.leds.forEach((l, i) => l.visible = Math.sin(clock * 7 + i * 2.1) > -.4);
     renderer.render(tableScene, camera);
@@ -140,7 +174,7 @@
     if (!inHero && !inTable && !inEnd) return;                        // a plain section covers the 3D: rest
     if (gap < 1000) { slow += gap > 24 ? 1 : -.5; slow = Math.max(0, slow); if (++count > 40 && slow > 30) { slow = 0; if (dpr > .7) { dpr *= .82; layout(); } else rest = true; } }
     const now = scrollY + "|" + mouse.x + mouse.y; if (now !== moved) { moved = now; busy = t; }
-    if (rest && shown && t - busy > 900) return;                       // very slow device: draw only while something moves
+    if (rest && shown && open < 0 && waiting < 0 && t - busy > 900) return;                       // very slow device: draw only while something moves
     const ease = 1 - Math.exp(-dt * 6); mouse.sx = mix(mouse.sx, mouse.x, ease); mouse.sy = mix(mouse.sy, mouse.y, ease);
     if (inTable && !inHero && (p.bottom > H * .5 || !inEnd)) drawTable(clock, dt); else drawShop(clock, inEnd && !inHero);
     if (!shown) { shown = true; canvas.classList.add("ready"); later(0); }
@@ -152,11 +186,21 @@
   }
   renderer.shadowMap.needsUpdate = true; requestAnimationFrame(frame);
 
-  // Click or tap a jar on the shelf
+  // On a phone, a finger on the game board moves the paddle instead of the page
+  addEventListener("touchmove", (e) => {
+    if (open < 0 || ids[open] !== "game-hive" || !small || e.touches.length > 1) return; const q = e.touches[0]; if (q.clientY < 64 || q.clientY > H * .42) return;
+    e.preventDefault(); play.world = (q.clientX / W - .5) * wide * 11.4 / 14 - stage.userData.x; play.time = performance.now();
+  }, { passive: false });
+
+  // Click or tap a jar, on the shelf or on the table
   const ray = new THREE.Raycaster(), spot = new THREE.Vector2();
-  addEventListener("click", (e) => {
-    if (e.target.closest("a, button") || scrollY > H * .5) return;
+  function overJar(e) {
+    if (!shown || e.target.closest?.("a, button, .text, nav")) return -1;
+    const inHero = scrollY < H * .5, p = projects.getBoundingClientRect(); if (!inHero && !(p.top < e.clientY && p.bottom > e.clientY)) return -1;
     spot.set(e.clientX / W * 2 - 1, 1 - e.clientY / H * 2); ray.setFromCamera(spot, camera);
-    const id = ids.find(id => ray.intersectObject(shop.jars[id].jar, true).length); if (id) document.getElementById(id).scrollIntoView({ behavior: calm ? "auto" : "smooth" });
-  });
+    if (inHero) return ids.findIndex(id => ray.intersectObject(shop.jars[id].jar, true).length);
+    const hit = ray.intersectObjects(table.hits, false)[0]; return hit ? hit.object.userData.i : -1;
+  }
+  addEventListener("click", (e) => { const i = overJar(e); if (i >= 0) { waiting = -1; toggle(i); } });
+  addEventListener("wheel", () => { waiting = -1; }, { passive: true }); addEventListener("keydown", (e) => { if (e.key === "Escape") shut(); });
 })();

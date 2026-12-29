@@ -2,7 +2,7 @@
 
 Live at **[jahidulsh.github.io](https://jahidulsh.github.io)**
 
-A 3D shop at night. Each jar is one of my projects, and every jar is wired to the same network switch. In the projects section, a round table turns to show one jar at a time.
+A 3D shop at night. Each jar is one of my projects, and every jar is wired to the same network switch. In the projects section, a round table turns to show one jar at a time. Click a jar to open it, and a small 3D scene shows how the project works. The Game Hive scene is a real game that you can play.
 
 ![The 3D shop with jars, a network switch and a shopkeeper](assets/preview.png)
 
@@ -13,6 +13,7 @@ A 3D shop at night. Each jar is one of my projects, and every jar is wired to th
 | `index.html` | All the text on the page |
 | `style.css` | Colours, fonts and layout |
 | `js/shop.js` | Builds the shop, the turning table, jars, cables and shopkeeper |
+| `js/demos.js` | The small 3D scene that opens from each jar |
 | `js/main.js` | Runs the 3D scene, scrolling and buttons |
 | `assets/shihab.webp` | Profile photo without its background |
 | `cv.pdf` | Public CV, without phone number or grades |

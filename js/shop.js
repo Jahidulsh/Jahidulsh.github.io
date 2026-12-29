@@ -126,20 +126,22 @@ function makeJar(id, near = true) {
   const glass = mesh(new THREE.CylinderGeometry(.292, .292, .66, near ? 40 : 20, 1, true), new THREE.MeshStandardMaterial({ color: 0xe4f6f1, transparent: true, opacity: .17, roughness: .06, metalness: .25, depthWrite: false, side: near ? THREE.DoubleSide : THREE.FrontSide }), 0, .345, 0, false);
   glass.renderOrder = 2; g.add(glass);
   g.add(mesh(new THREE.TorusGeometry(.285, .014, 8, 48).rotateX(Math.PI / 2), mat(0xcfe8e2, .1, .1, { transparent: true, opacity: .55 }), 0, .02, 0, false));
-  const lid = mesh(new THREE.CylinderGeometry(.302, .302, .115, 48), mat(s.lid, .38, .45), 0, .725, 0); g.add(lid);
-  g.add(mesh(new THREE.TorusGeometry(.302, .011, 8, 48).rotateX(Math.PI / 2), mat(C.brass, .3, .8), 0, .675, 0));
+  // The lid is a separate part with a hinge at the back, so the jar can open
+  const cap = new THREE.Group(), LY = .67, LZ = -.3; cap.position.set(0, LY, LZ); g.add(cap); g.userData.cap = cap;
+  cap.add(mesh(new THREE.CylinderGeometry(.302, .302, .115, 48), mat(s.lid, .38, .45), 0, .725 - LY, -LZ));
+  cap.add(mesh(new THREE.TorusGeometry(.302, .011, 8, 48).rotateX(Math.PI / 2), mat(C.brass, .3, .8), 0, .675 - LY, -LZ));
   const wrap = mesh(new THREE.CylinderGeometry(.297, .297, .3, 40, 1, true, -1.02, 2.04), new THREE.MeshStandardMaterial({ map: jarLabel(id, s.name, s.tint), roughness: .75 }), 0, .32, 0, false);
   wrap.renderOrder = 3; g.add(wrap);
   // The network socket on the lid
-  g.add(box(.13, .07, .12, mat(0x15201f, .5), 0, .815, 0));
-  const led = mesh(new THREE.SphereGeometry(.011, 8, 8), new THREE.MeshBasicMaterial({ color: 0x7dffb0 }), .045, .835, .062, false); g.add(led);
+  cap.add(box(.13, .07, .12, mat(0x15201f, .5), 0, .815 - LY, -LZ));
+  const led = mesh(new THREE.SphereGeometry(.011, 8, 8), new THREE.MeshBasicMaterial({ color: 0x7dffb0 }), .045, .835 - LY, .062 - LZ, false); cap.add(led);
   if (s.chain && near) {
     const link = new THREE.TorusGeometry(.041, .0115, 6, 12), m = mat(C.steel, .25, .85), n = 34;
     for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, l = mesh(link, m, Math.cos(a) * .325, .565 + Math.sin(a * 2) * .008, Math.sin(a) * .325, false); l.rotation.set(i % 2 ? Math.PI / 2 : 0, Math.PI / 2 - a, 0, "YXZ"); l.scale.x = 1.35; g.add(l); }
     const lock = new THREE.Group(); lock.add(box(.12, .1, .045, mat(C.brass, .3, .8), 0, -.055, 0), mesh(new THREE.TorusGeometry(.038, .011, 8, 20, Math.PI), m, 0, -.005, 0)); lock.position.set(.13, .54, .31); g.add(lock);
   }
   led.userData.live = true; g.userData.led = led; if (!near) led.removeFromParent();
-  if (near) bake(g);
+  if (near) { cap.userData.live = true; bake(cap); bake(g); }
   return g;
 }
 
@@ -295,7 +297,15 @@ function makeShop(ids) {
   // Name sign with bulbs
   const sign = new THREE.Group(); sign.position.set(0, 5.1, .6); g.add(sign);
   sign.add(box(5.3, 1, .16, wood, 0, 0, 0));
-  const face = paint(2048, 352, (x, w, h) => { x.fillStyle = "#10332e"; x.fillRect(0, 0, w, h); x.fillStyle = "#ffcf66"; x.textBaseline = "middle"; x.font = "800 262px AnekSign"; x.fillText("শিহাব", 150, h / 2 + 20); const a = x.measureText("শিহাব").width; x.font = "780 236px Anek"; x.fontStretch = "expanded"; x.fillText("SHIHAB", 150 + a + 150, h / 2 + 20); });
+  // The last line changes every few seconds, so every field gets its turn
+  const specials = ["networks", "mobile apps", "web apps", "games", "AI models", "smart contracts", "computer vision"];
+  const face = paint(2048, 352, () => {}), pen = face.image.getContext("2d");
+  const write = (i) => {
+    const x = pen, h = 352; x.fillStyle = "#10332e"; x.fillRect(0, 0, 2048, h); x.textBaseline = "alphabetic"; x.fillStyle = "#ffcf66"; x.font = "800 250px AnekSign"; x.fillText("সিহাব", 80, 262);
+    const left = 80 + x.measureText("সিহাব").width + 90; x.fillStyle = "rgba(255,207,102,.45)"; x.fillRect(left - 48, 54, 6, h - 108);
+    x.fillStyle = "#fdf6e6"; x.font = "780 expanded 170px Anek"; const w = x.measureText("CODE MASALA").width, room = 2048 - 80 - left; if (w > room) x.font = `780 expanded ${Math.floor(170 * room / w)}px Anek`; x.fillText("CODE MASALA", left, 178);
+    x.font = "600 92px Anek"; x.fillStyle = "#8fd6c2"; x.fillText("Today's special:", left, 296); const q = x.measureText("Today's special: ").width; x.fillStyle = "#ffcf66"; x.fillText(specials[i % specials.length], left + q, 296); face.needsUpdate = true;
+  }; write(0);
   sign.add(mesh(new THREE.PlaneGeometry(5.1, .82), new THREE.MeshStandardMaterial({ map: face, emissive: 0xffffff, emissiveMap: face, emissiveIntensity: .5, roughness: .75 }), 0, 0, .085, false));
   const at = []; for (let i = 0; i <= 20; i++) at.push([-2.62 + i * .262, .5], [-2.62 + i * .262, -.5]); [-.25, 0, .25].forEach(y => at.push([-2.62, y], [2.62, y]));
   const bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(.036, 8, 6), new THREE.MeshBasicMaterial(), at.length), mm = new THREE.Matrix4();
@@ -309,12 +319,12 @@ function makeShop(ids) {
   ground.material.alphaMap.colorSpace = THREE.NoColorSpace; floor.needsUpdate = true; g.add(ground);
   Object.values(jars).forEach(j => { j.jar.position.copy(j.home); g.add(j.jar); });
   [m, manBox, beam, ...lamps].forEach(o => o.userData.live = true); pans.forEach(p => { p.userData.live = true; bake(p); }); bake(beam); bake(g);
-  return { group: g, jars, cables, bulbs, lamps, mill: m, man, beam, pans };
+  return { group: g, jars, cables, bulbs, lamps, mill: m, man, beam, pans, write };
 }
 
 // The turning table in the projects section: eight jars around one network switch
 function makeTable(ids) {
-  const g = new THREE.Group(), R = 2.15, jars = [];
+  const g = new THREE.Group(), R = 2.15, jars = [], hits = [], area = new THREE.CylinderGeometry(.55, .55, 1.5, 10), hidden = new THREE.MeshBasicMaterial({ visible: false });
   const rings = paint(1024, 1024, (x) => { x.fillStyle = "#7b5130"; x.fillRect(0, 0, 1024, 1024); const rnd = seeded(5); for (let i = 0; i < 46; i++) { x.strokeStyle = `rgba(${rnd() > .5 ? "40,22,10" : "190,140,90"},${.08 + rnd() * .14})`; x.lineWidth = 2 + rnd() * 9; x.beginPath(); x.arc(512, 512, 12 + i * 11 + rnd() * 5, 0, 7); x.stroke(); } });
   const top = mesh(new THREE.CircleGeometry(2.86, 72).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: rings, roughness: .5 }), 0, .001, 0, false); g.add(top);
   g.add(mesh(new THREE.CylinderGeometry(2.9, 2.82, .2, 72, 1, true), mat(C.woodDark, .6), 0, -.1, 0, false), mesh(new THREE.TorusGeometry(2.88, .035, 8, 90).rotateX(Math.PI / 2), mat(C.brass, .3, .8), 0, 0, 0, false));
@@ -324,6 +334,7 @@ function makeTable(ids) {
   ids.forEach((id, i) => {
     const a = i / ids.length * Math.PI * 2, sin = Math.sin(a), cos = Math.cos(a), box3 = new THREE.Group(); box3.position.set(sin * R, 0, cos * R); box3.rotation.y = a; g.add(box3);
     const s = mesh(new THREE.PlaneGeometry(1.9, 1.9).rotateX(-Math.PI / 2), shadeMat, 0, .008, 0, false); s.renderOrder = 1; box3.add(s); box3.userData.live = true;
+    const hit = mesh(area, hidden, 0, .75, 0, false); hit.userData.i = i; box3.add(hit); hits.push(hit);
     const out = r => V(sin * r, 0, cos * r), from = out(.44); from.y = 1.02;
     const mid = out(1.05); mid.y = 1.95; const near = out(1.7); near.y = 1.95; const end = out(R); end.y = 1.36;
     const curve = new THREE.CatmullRomCurve3([from, mid, near, end]); g.add(mesh(new THREE.TubeGeometry(curve, 36, .026, 7), mat(WIRES[i], .4), 0, 0, 0, false));
@@ -333,5 +344,5 @@ function makeTable(ids) {
     jars.push({ id, holder: box3, jar: null, plug: p, end, curve });
   });
   bake(g);
-  return { group: g, jars, pulses, leds };
+  return { group: g, jars, pulses, leds, hits };
 }

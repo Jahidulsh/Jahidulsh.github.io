@@ -28,10 +28,13 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--turmeric); outl
 #scene.ready { opacity: 1; }
 .sky { position: fixed; inset: 0; z-index: -1; background: radial-gradient(60% 75% at 74% 48%, #17564e 0%, #0c2f2b 48%, var(--ground) 82%); }
 main, nav, footer { position: relative; z-index: 1; }
+/* The shelf tags sit behind the page sections, so they can only show on the shop itself */
+main { pointer-events: none; }
+#about, #projects, #research, #skills, .hero .text > *, #contact .text > * { pointer-events: auto; }
 
 /* Navigation */
 nav { position: sticky; top: 0; z-index: 5; }
-nav { background: rgba(8, 26, 24, .97); }
+nav { background: rgba(8, 26, 24, .99); }
 nav .wrap { position: relative; display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); min-height: 64px; font-size: 15px; }
 nav a { text-decoration: none; padding: 11px 0; }
 nav a:hover { color: var(--turmeric); }
@@ -52,10 +55,14 @@ nav .me { font-stretch: 112%; font-weight: 700; margin-right: auto; }
 .hero .open { font-size: 15px; color: var(--soft); }
 
 /* Price tags on the shelves */
-#tags { position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+#tags { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 #tags a { position: absolute; left: 0; top: 0; padding: 4px 8px 3px; border-radius: 3px; background: var(--bone); color: #2a1a12; font-size: 14px; line-height: 1.1; font-weight: 650; text-decoration: none; white-space: nowrap; pointer-events: auto; box-shadow: 0 2px 6px rgba(0, 0, 0, .45); }
 #tags a::after { content: ""; position: absolute; inset: -50px 0 -8px; }
 #tags a:hover { background: var(--turmeric); }
+
+/* One line under the open jar's scene */
+#caption { position: fixed; left: 50%; top: 82px; z-index: 0; width: max-content; max-width: min(560px, 52vw); translate: -50% 0; margin: 0; text-align: center; font-size: 19px; font-weight: 600; line-height: 1.3; opacity: 0; pointer-events: none; transition: opacity .3s; }
+#caption.on { opacity: 1; }
 
 /* About, with the portrait */
 #about { background: var(--rice); color: var(--ink); min-height: 100svh; display: grid; align-items: end; overflow: clip; }
@@ -129,6 +136,7 @@ footer { padding: 0 0 28px; font-size: 14px; color: var(--soft); }
   .hero .open { display: none; }
   #research, #skills { scroll-margin-top: 0; }
   .project { align-items: flex-end; padding-block: 52svh 8vh; min-height: 112svh; }
+  #caption { top: 70px; font-size: 16px; max-width: 92vw; }
   .project .text { width: 100%; margin-inline: -18px; padding: 26px 18px 0; box-sizing: content-box; background: linear-gradient(transparent, rgba(7, 23, 22, .86) 60px); }
   #about .wrap { grid-template-columns: minmax(0, 1fr); padding-top: 72px; }
   #about .text { order: -1; padding-bottom: 12px; }

@@ -1,0 +1,186 @@
+@font-face { font-family: "Red Hat Display"; src: url(assets/display.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Red Hat Text"; src: url(assets/text.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+
+/* Colours. The dark set is used when the lamp button is pressed. */
+:root {
+  --page: #e7eae9;
+  --ink: #1b2225;
+  --soft: #4d5b60;
+  --line: #c3cbc9;
+  --green: #2f5a4e;
+  --on-green: #ffffff;
+  --cable: #a94a08;      /* orange of a network cable: links, focus, details */
+  --bar: #6f9488;
+  --bar2: #d98a3d;
+  --nav: 60px;
+  --pad: clamp(18px, 4vw, 64px);
+  color-scheme: light;
+}
+[data-mode="dark"] {
+  --page: #16191a;
+  --ink: #eceeec;
+  --soft: #a9b3b1;
+  --line: #3a4241;
+  --green: #9fcabb;
+  --on-green: #14201c;
+  --cable: #f3a65a;
+  --bar: #5f8f80;
+  --bar2: #c27a33;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 17px/1.55 "Red Hat Text", system-ui, sans-serif; overflow-x: clip; }
+body, nav, .panel, .btn, .stage { transition: background-color .6s, color .6s, border-color .6s; }
+h1, h2, h3 { margin: 0; font-family: "Red Hat Display", system-ui, sans-serif; font-weight: 750; line-height: 1.04; letter-spacing: -.022em; text-wrap: balance; }
+h2 { font-size: clamp(34px, 4vw, 54px); }
+p, dl, dd { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--cable); outline-offset: 3px; border-radius: 4px; }
+.skip { position: fixed; left: 12px; top: -60px; z-index: 9; padding: 10px 16px; background: var(--ink); color: var(--page); }
+.skip:focus { top: 10px; }
+
+/* Top bar */
+nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 28px; height: var(--nav); padding-inline: var(--pad); background: var(--page); font-weight: 500; font-size: 16px; }
+nav a { text-decoration: none; padding-block: 12px; }
+nav a:hover { color: var(--cable); }
+nav .me { margin-right: auto; font: 750 18px/1 "Red Hat Display", sans-serif; letter-spacing: -.01em; }
+nav .links { display: flex; gap: clamp(16px, 2.2vw, 30px); }
+nav button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+nav button:hover { color: var(--cable); }
+.lamp path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.lamp .ray { stroke: none; fill: #f0a24a; opacity: 0; transition: opacity .4s; }
+[data-mode="dark"] .lamp .ray { opacity: 1; }
+.menu { display: none !important; }
+
+/* Buttons */
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border: 1.5px solid var(--ink); border-radius: 6px; background: none; color: var(--ink); font: 600 16px/1.2 "Red Hat Text", sans-serif; text-decoration: none; cursor: pointer; }
+.btn[hidden] { display: none; }
+.btn:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.btn.main { background: var(--green); border-color: var(--green); color: var(--on-green); }
+.btn.main:hover { background: var(--ink); border-color: var(--ink); color: var(--page); }
+
+/* The tour: text on the left, the desk on the right. The desk has its own area, so text never sits on it. */
+.tour { position: relative; --text: 43%; }
+.stage { position: sticky; top: var(--nav); height: calc(100svh - var(--nav)); margin-top: calc(var(--nav) - 100svh); overflow: hidden; z-index: 0; }
+.stage.grab { touch-action: none; }
+.stage { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
+.stage.ready canvas { opacity: 1; }
+#name { position: absolute; left: 0; top: 0; padding: 6px 12px; border-radius: 5px; background: var(--ink); color: var(--page); font-weight: 600; font-size: 15px; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; }
+#name.on { opacity: 1; }
+
+.hero { position: relative; z-index: 1; width: var(--text); height: calc(100svh - var(--nav)); min-height: 520px; padding: 0 0 5vh var(--pad); display: grid; align-content: center; gap: 22px; }
+.hero h1 { font-size: clamp(40px, 5vw, 92px); font-weight: 800; line-height: .98; letter-spacing: -.032em; }
+.hero .role { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.35; font-weight: 500; max-width: 21em; }
+.hero .about, .hero .open { color: var(--soft); max-width: 30em; }
+.hero .open { font-size: 15px; }
+
+.panel { position: relative; z-index: 1; width: var(--text); background: var(--page); padding-left: var(--pad); padding-right: clamp(20px, 3vw, 48px); }
+.panel > h2 { padding-top: 16vh; }
+.stop { display: grid; align-content: center; gap: 16px; min-height: calc(100svh - var(--nav)); padding-block: 9vh; scroll-margin-top: 0; }
+.stop h3 { font-size: clamp(28px, 3vw, 42px); }
+.stop .meta { color: var(--soft); margin-top: -8px; }
+.lead { font-size: 19px; line-height: 1.5; }
+.stop dl { display: grid; gap: 10px; padding-top: 16px; border-top: 1.5px solid var(--line); }
+.stop dl div { display: grid; grid-template-columns: 92px 1fr; gap: 14px; }
+dt { color: var(--soft); }
+.stop .say { padding-left: 14px; border-left: 4px solid var(--bar2); font-size: 16px; min-height: 3.1em; }
+.stop .row { margin-top: 6px; }
+.star { padding: 14px 16px; border-radius: 6px; background: color-mix(in srgb, var(--bar2) 17%, transparent); }
+.try label { display: block; font-weight: 600; margin-bottom: 8px; }
+.try div { display: flex; gap: 10px; }
+.try input { flex: 1; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--soft); border-radius: 6px; background: transparent; color: inherit; font: inherit; }
+[hidden] { display: none !important; }
+.small { font-size: 15px; color: var(--soft); }
+
+/* Accuracy table with bars */
+table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+caption { text-align: left; font-weight: 600; font-size: 16px; padding-bottom: 6px; }
+th { text-align: left; font-weight: 500; padding: 4px 12px 4px 0; }
+thead th { color: var(--soft); font-weight: 400; }
+tbody th { width: 118px; }
+tbody td { padding: 5px 12px 5px 0; background: linear-gradient(var(--bar) 0 0) 0 100% / calc(var(--v) * .88%) 5px no-repeat; }
+tbody td + td { background-image: linear-gradient(var(--bar2) 0 0); }
+
+/* Normal sections after the tour */
+.plain { position: relative; z-index: 2; background: var(--page); padding: clamp(72px, 10vw, 140px) var(--pad) 0; transition: background-color .6s; }
+/* All work in one view: a moving figure for each project */
+#overview { border-top: 1.5px solid var(--line); padding-bottom: clamp(56px, 8vw, 110px); }
+#overview h2 { margin-bottom: 32px; }
+.grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px 22px; }
+.grid a { display: block; text-decoration: none; }
+.grid img { display: block; width: 100%; height: auto; margin-bottom: 14px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 5%, transparent); transition: background-color .25s; }
+.grid a:hover img { background: color-mix(in srgb, var(--ink) 11%, transparent); }
+.grid b { display: block; font: 700 20px/1.25 "Red Hat Display", sans-serif; }
+.grid a:hover b { color: var(--cable); }
+.grid span { color: var(--soft); font-size: 16px; }
+.grid .night, [data-mode="dark"] .grid .day { display: none; }
+[data-mode="dark"] .grid .night { display: block; }
+#about { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 6vw, 100px); align-items: center; border-top: 1.5px solid var(--line); }
+/* The photo fills the whole arch and stands on the line of the next section */
+.portrait { align-self: end; width: min(100%, 480px); margin-inline: auto; aspect-ratio: 3 / 4; border-radius: 999px 999px 0 0; background: #e9b44c; overflow: hidden; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+#about .text { display: grid; gap: 18px; max-width: 44em; padding-bottom: clamp(40px, 6vw, 88px); }
+#about .text > p:not(.lead) { color: var(--soft); }
+#about h3 { font-size: 24px; margin-top: 18px; }
+.years { display: grid; gap: 14px; }
+.years div { display: grid; grid-template-columns: 180px 1fr; gap: 18px; }
+.years b { display: block; font-weight: 600; }
+.years dd { color: var(--soft); } .years b { color: var(--ink); }
+#skills { border-top: 1.5px solid var(--line); }
+#skills h2 { margin-bottom: 30px; }
+.list { columns: 2; column-gap: clamp(28px, 6vw, 100px); }
+.list div { break-inside: avoid; padding: 16px 0 18px; border-top: 1.5px solid var(--line); }
+.list dt { font: 700 20px/1.3 "Red Hat Display", sans-serif; color: var(--ink); }
+.list dd { color: var(--soft); }
+#contact { display: grid; gap: 24px; justify-items: start; padding-bottom: clamp(72px, 10vw, 140px); }
+.mail { font: 750 clamp(24px, 4.6vw, 68px)/1.1 "Red Hat Display", sans-serif; letter-spacing: -.025em; text-decoration-thickness: 2px; text-underline-offset: 8px; overflow-wrap: anywhere; }
+.mail:hover { color: var(--cable); }
+footer { position: relative; z-index: 2; padding: 0 var(--pad) 28px; font-size: 15px; color: var(--soft); background: var(--page); transition: background-color .6s; }
+
+/* No 3D on this device: show the picture of the desk instead */
+.no3d .stage { background: url(assets/desk.webp) 100% 50% / 57% auto no-repeat; }
+.no3d .hint, .no3d .say, .no3d .try { display: none !important; }
+
+/* Phones and small tablets: the desk stays at the top and the text moves below it */
+@media (max-width: 860px) {
+  :root { --nav: 56px; }
+  html { scroll-padding-top: var(--nav); }
+  .tour { --text: 100%; --view: 42svh; display: flow-root; }
+  nav { gap: 10px; }
+  nav .me { font-size: 17px; }
+  .lamp span { display: none; }
+  nav button { min-width: 44px; justify-content: center; }
+  .menu { display: inline-flex !important; font-weight: 600; }
+  nav .links { position: absolute; inset: var(--nav) 0 auto; display: none; grid-template-columns: 1fr 1fr; gap: 0 24px; padding: 6px var(--pad) 18px; background: var(--page); border-block: 1.5px solid var(--line); font-size: 18px; }
+  nav .links.open { display: grid; }
+  .hero { height: auto; min-height: calc(100svh - var(--nav) - var(--view)); padding: 14px var(--pad) 10px; gap: 12px; }
+  .hero h1 { font-size: clamp(36px, 10.6vw, 60px); }
+  .hero .role { font-size: 18px; }
+  .hero .about { font-size: 16px; line-height: 1.45; }
+  .hero .open { display: none; }
+  .stage { height: var(--view); margin-top: 0; z-index: 2; background: var(--page); border-bottom: 1.5px solid var(--line); }
+  .panel { padding-inline: var(--pad); }
+  .panel > h2 { padding-top: 40px; }
+  .stop { min-height: 0; padding-block: 34px 44px; scroll-margin-top: var(--view); gap: 13px; }
+  .stop + .stop { border-top: 1.5px solid var(--line); }
+  #projects, #research { scroll-margin-top: var(--view); }
+  .lead { font-size: 18px; }
+  .stop .row .btn { flex: 1 1 auto; }
+  #about { grid-template-columns: minmax(0, 1fr); border-top: 0; }
+  #about .text { order: -1; }
+  #about .text { padding-bottom: 0; }
+  .portrait { width: min(100%, 380px); }
+  .grid { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+  .grid b { font-size: 17px; }
+  .grid span { font-size: 15px; }
+  .years div { grid-template-columns: 1fr; gap: 0; }
+  .list { columns: 1; }
+  .no3d .stage { background-position: 50%; background-size: auto 100%; }
+}
+/* Phone held sideways */
+@media (max-width: 960px) and (max-height: 480px) { .tour { --view: 50svh; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

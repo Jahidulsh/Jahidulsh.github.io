@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#e7eae9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5a4e'/%3E%3Cpath d='M9 23h14M16 23v-8M10 15l6-7 6 7z' fill='%23f0a24a' stroke='%23f0a24a' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>try { if (localStorage.getItem("mode") === "dark") document.documentElement.dataset.mode = "dark"; } catch {}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -54,7 +54,7 @@
           <div><dt>Topics</dt><dd>Static routing, RIP, OSPF, VLSM, NAT, DHCP, DNS, wireless</dd></div>
           <div><dt>Built with</dt><dd>Cisco Packet Tracer</dd></div>
         </dl>
-        <p class="say">On the desk: messages take the short cable. Cut it and they go the other way.</p>
+        <p class="say" aria-live="polite">Click a cable on the desk to cut or repair it. The messages find another way.</p>
         <div class="row"><button class="btn play" type="button" hidden>Cut a cable</button><a class="btn main" href="https://github.com/Jahidulsh/Network">View the labs</a></div>
       </article>
       <article class="stop" id="gobuddy">
@@ -66,8 +66,8 @@
           <div><dt>Result</dt><dd>27 REST endpoints, 9 tables, an AI travel chat and bcrypt password hashing</dd></div>
           <div><dt>Built with</dt><dd>Flutter, Dart, FastAPI, SQLite</dd></div>
         </dl>
-        <p class="say">On the desk: the phone draws an example trip, one stop for each day.</p>
-        <div class="row"><button class="btn play" type="button" hidden>Draw the route again</button><a class="btn main" href="https://github.com/Jahidulsh/Gobuddy">View the code</a></div>
+        <p class="say" aria-live="polite">Click the map on the phone to plan your own 3-day route.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Show the example trip</button><a class="btn main" href="https://github.com/Jahidulsh/Gobuddy">View the code</a></div>
       </article>
       <article class="stop" id="attendx">
         <h3>AttendX</h3>
@@ -78,8 +78,8 @@
           <div><dt>Result</dt><dd>Nobody can check in or submit a quiz twice. 40 of 40 tests passed for the whole app</dd></div>
           <div><dt>Built with</dt><dd>Flask, JavaScript, SQLite</dd></div>
         </dl>
-        <p class="say">On the desk: scan the code, check in, and the certificate gets its seal.</p>
-        <div class="row"><button class="btn play" type="button" hidden>Scan again</button><a class="btn main" href="https://github.com/Jahidulsh/qr-attendance-certificate-system">View the code</a></div>
+        <p class="say" aria-live="polite">Click the QR card to scan it. Try it twice: the second check-in is refused.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Scan as a new student</button><a class="btn main" href="https://github.com/Jahidulsh/qr-attendance-certificate-system">View the code</a></div>
       </article>
       <article class="stop" id="detector">
         <h3>Fake Product Detector</h3>
@@ -90,8 +90,8 @@
           <div><dt>Result</dt><dd>20 of 20 tests passed, 10 attack scenarios compared, 66.5% lower cost per item in batches of 200</dd></div>
           <div><dt>Built with</dt><dd>Solidity, Ethereum, JavaScript</dd></div>
         </dl>
-        <p class="say">On the desk: two boxes look the same, but only one has a record on the blockchain.</p>
-        <div class="row"><button class="btn play" type="button" hidden>Check both boxes again</button><a class="btn main" href="https://github.com/Jahidulsh/fake-product-detector-blockchain">View the code</a></div>
+        <p class="say" aria-live="polite">The two boxes look the same. Click each one to check it, then click the genuine one again.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Start again</button><a class="btn main" href="https://github.com/Jahidulsh/fake-product-detector-blockchain">View the code</a></div>
       </article>
       <article class="stop" id="smart-task">
         <h3>Smart-Task</h3>
@@ -102,20 +102,21 @@
           <div><dt>Result</dt><dd>Hashed passwords, protected admin pages and a reminder check every minute</dd></div>
           <div><dt>Built with</dt><dd>Flask, MySQL, JavaScript</dd></div>
         </dl>
-        <p class="say">On the desk: finished tasks get a tick, and the bell rings for the one that is due.</p>
-        <div class="row"><button class="btn play" type="button" hidden>Tick the list again</button><a class="btn main" href="https://github.com/Jahidulsh/Smart-Task">View the code</a></div>
+        <p class="say" aria-live="polite">Click a task to tick it. Click the bell to hear the reminder.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Start the list again</button><a class="btn main" href="https://github.com/Jahidulsh/Smart-Task">View the code</a></div>
       </article>
       <article class="stop" id="game-hive">
         <h3>The Game Hive</h3>
         <p class="meta">Team of 5</p>
         <p class="lead">Brick Buster, Maze, Trapper, Hangman and Tic-Tac-Toe in one launcher, with shared leaderboards.</p>
+        <p class="star"><b>Our favourite: Maze.</b> It draws a new random maze every time. Reach the exit before the time runs out, and every second left is one point.</p>
         <dl>
           <div><dt>My part</dt><dd>Game development and the database for saved scores</dd></div>
           <div><dt>Result</dt><dd>Player records, leaderboards and statistics</dd></div>
           <div><dt>Built with</dt><dd>Python, Pygame, MySQL</dd></div>
         </dl>
-        <p class="say">On the desk: this one is a real game. Move your mouse or finger over it to play.</p>
-        <div class="row"><button class="btn play" type="button" hidden>Start a new game</button><a class="btn main" href="https://github.com/Jahidulsh/the-game-hive">View the code</a></div>
+        <p class="say" aria-live="polite">The buttons on the console work. Orange starts a new game, black changes the game.</p>
+        <div class="row"><button class="btn play" type="button" data-play="maze" hidden>Play Maze</button><button class="btn play" type="button" data-play="brick" hidden>Play Brick Buster</button><a class="btn main" href="https://github.com/Jahidulsh/the-game-hive">View the code</a></div>
       </article>
       <article class="stop" id="spam">
         <h3>SMS spam detection</h3>
@@ -126,8 +127,9 @@
           <div><dt>Result</dt><dd>96.5% accuracy on 1,034 test messages</dd></div>
           <div><dt>Built with</dt><dd>Python, scikit-learn, TF-IDF, Naive Bayes</dd></div>
         </dl>
-        <p class="say">On the desk: every message lands in the inbox or in the spam tray.</p>
-        <div class="row"><button class="btn play" type="button" hidden>Send more messages</button><a class="btn main" href="https://github.com/Jahidulsh/ai-course-project">View the code</a></div>
+        <form class="try" hidden><label for="sms">Test the real model with your own message</label><div><input id="sms" type="text" maxlength="400" autocomplete="off"><button class="btn" type="submit">Send</button></div></form>
+        <p class="say" aria-live="polite">Type a message above, or click a tray to send an example.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Send six examples</button><a class="btn main" href="https://github.com/Jahidulsh/ai-course-project">View the code</a></div>
       </article>
       <article class="stop" id="smartbill">
         <h3>SmartBill</h3>
@@ -138,8 +140,8 @@
           <div><dt>Result</dt><dd>Stock updates after each sale, with 5% and 15% customer discounts</dd></div>
           <div><dt>Built with</dt><dd>Java, object-oriented programming</dd></div>
         </dl>
-        <p class="say">On the desk: an example bill with the 5% discount.</p>
-        <div class="row"><button class="btn play" type="button" hidden>Print another receipt</button><a class="btn main" href="https://github.com/Jahidulsh/Super-Market-System">View the code</a></div>
+        <p class="say" aria-live="polite">Click the printer. Each bill uses the prices and discount rules of the program.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Print another bill</button><a class="btn main" href="https://github.com/Jahidulsh/Super-Market-System">View the code</a></div>
       </article>
     </section>
 
@@ -151,7 +153,8 @@
         <p class="lead">Malware files can be drawn as pictures and sorted by an image model. Attackers pack files to hide them. We trained five model configurations on 22,190 images from two public datasets to see how packing changes the accuracy.</p>
         <table><caption>ResNet-50 was the most accurate on both datasets</caption><thead><tr><td></td><th scope="col">MaleVis</th><th scope="col">Malimg</th></tr></thead><tbody><tr><th scope="row">ResNet-50</th><td style="--v:93.38">93.38%</td><td style="--v:98.2">98.20%</td></tr><tr><th scope="row">ViT</th><td style="--v:85.36">85.36%</td><td style="--v:91.38">91.38%</td></tr><tr><th scope="row">ViM</th><td style="--v:84.59">84.59%</td><td style="--v:96.94">96.94%</td></tr><tr><th scope="row">MambaVision</th><td style="--v:83.86">83.86%</td><td style="--v:96.87">96.87%</td></tr><tr><th scope="row">Mamba</th><td style="--v:45.31">45.31%</td><td style="--v:39.18">39.18%</td></tr></tbody></table>
         <p class="small">Test accuracy, one training run per model. ViM and MambaVision ran with substitute backbones. The effect of packing was different on each dataset, which suggests it does not come from the model alone. My part: project administration, validation, and reviewing and editing the manuscript.</p>
-        <div class="row"><button class="btn play" type="button" hidden>Draw the pictures again</button><a class="btn main" href="https://github.com/Jahidulsh/malware-image-packing-sensitivity">View the study</a></div>
+        <p class="say" aria-live="polite">Choose any file to see it as a picture. It stays on your device.</p>
+        <div class="row"><button class="btn" id="pick" type="button" hidden>Choose a file</button><input id="file" type="file" hidden><a class="btn main" href="https://github.com/Jahidulsh/malware-image-packing-sensitivity">View the study</a></div>
       </article>
       <article class="stop" id="bmrev">
         <h3>BMRev: judging movement with one camera</h3>
@@ -161,7 +164,7 @@
           <div><dt>Now</dt><dd>A first version counts squats and checks sitting and standing posture. Accuracy has not been measured yet</dd></div>
           <div><dt>Built with</dt><dd>Python, YOLOv11-Pose, MediaPipe, OpenCV</dd></div>
         </dl>
-        <p class="say">On the desk: the figure is an illustration, not output from the system.</p>
+        <p class="say" aria-live="polite">Move your mouse or finger down and up over the monitor to do a squat. The figure is an illustration, not output from the system.</p>
         <div class="row"><a class="btn main" href="https://github.com/Jahidulsh/bmrev-capstone-framework">See the code and report</a></div>
       </article>
     </section>
@@ -211,9 +214,9 @@
 </main>
 <footer>Md. Jahidul Islam Shihab, Dhaka, Bangladesh</footer>
 
-<script defer src="js/three.min.js"></script>
-<script defer src="js/desk-model.js"></script>
-<script defer src="js/desk.js"></script>
-<script defer src="js/main.js"></script>
+<script defer src="js/three.min.js?v=2"></script>
+<script defer src="js/desk-model.js?v=2"></script>
+<script defer src="js/desk.js?v=2"></script>
+<script defer src="js/main.js?v=2"></script>
 </body>
 </html>

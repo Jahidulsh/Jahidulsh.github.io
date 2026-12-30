@@ -65,6 +65,8 @@ nav button:hover { color: var(--cable); }
 /* The tour: text on the left, the desk on the right. The desk has its own area, so text never sits on it. */
 .tour { position: relative; --text: 43%; }
 .stage { position: sticky; top: var(--nav); height: calc(100svh - var(--nav)); margin-top: calc(var(--nav) - 100svh); overflow: hidden; z-index: 0; }
+.stage.grab { touch-action: none; }
+.stage { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
 .stage.ready canvas { opacity: 1; }
 #name { position: absolute; left: 0; top: 0; padding: 6px 12px; border-radius: 5px; background: var(--ink); color: var(--page); font-weight: 600; font-size: 15px; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; }
@@ -85,8 +87,13 @@ nav button:hover { color: var(--cable); }
 .stop dl { display: grid; gap: 10px; padding-top: 16px; border-top: 1.5px solid var(--line); }
 .stop dl div { display: grid; grid-template-columns: 92px 1fr; gap: 14px; }
 dt { color: var(--soft); }
-.stop .say { padding-left: 14px; border-left: 4px solid var(--bar2); font-size: 16px; }
+.stop .say { padding-left: 14px; border-left: 4px solid var(--bar2); font-size: 16px; min-height: 3.1em; }
 .stop .row { margin-top: 6px; }
+.star { padding: 14px 16px; border-radius: 6px; background: color-mix(in srgb, var(--bar2) 17%, transparent); }
+.try label { display: block; font-weight: 600; margin-bottom: 8px; }
+.try div { display: flex; gap: 10px; }
+.try input { flex: 1; min-height: 48px; padding: 0 14px; border: 1.5px solid var(--soft); border-radius: 6px; background: transparent; color: inherit; font: inherit; }
+[hidden] { display: none !important; }
 .small { font-size: 15px; color: var(--soft); }
 
 /* Accuracy table with bars */
@@ -124,7 +131,7 @@ footer { position: relative; z-index: 2; padding: 0 var(--pad) 28px; font-size: 
 
 /* No 3D on this device: show the picture of the desk instead */
 .no3d .stage { background: url(assets/desk.webp) 100% 50% / 57% auto no-repeat; }
-.no3d .hint, .no3d .say { display: none; }
+.no3d .hint, .no3d .say, .no3d .try { display: none !important; }
 
 /* Phones and small tablets: the desk stays at the top and the text moves below it */
 @media (max-width: 860px) {

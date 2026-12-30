@@ -4,227 +4,202 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md. Jahidul Islam Shihab</title>
-<meta name="claude:search" content="Personal portfolio website of a computer science engineer. A dark 3D scene shows a shop at night, where eight projects are jars wired to one network switch. After a portrait and an about section, a round table turns to show each project. Clicking a jar opens it and plays a small 3D scene about the project. Then research with an accuracy chart, skills, education and contact details.">
 <meta name="description" content="Networks, apps, games, blockchain and AI. The projects and research of Md. Jahidul Islam Shihab, Dhaka.">
 <meta property="og:title" content="Md. Jahidul Islam Shihab">
 <meta property="og:description" content="Networks, apps, games, blockchain and AI. The projects and research of Md. Jahidul Islam Shihab, Dhaka.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jahidulsh.github.io">
 <meta property="og:image" content="https://jahidulsh.github.io/assets/preview.png">
-<meta name="theme-color" content="#071716">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='3' width='18' height='6' rx='1.5' fill='%23c9301c'/%3E%3Crect x='6' y='9' width='20' height='20' rx='4' fill='%23ffc53d'/%3E%3Crect x='6' y='14' width='20' height='9' fill='%23fdf6e6'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#e7eae9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5a4e'/%3E%3Cpath d='M9 23h14M16 23v-8M10 15l6-7 6 7z' fill='%23f0a24a' stroke='%23f0a24a' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>try { if (localStorage.getItem("mode") === "dark") document.documentElement.dataset.mode = "dark"; } catch {}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="sky"></div>
-<canvas id="scene" aria-hidden="true"></canvas>
-
-<nav aria-label="Main"><div class="wrap">
+<a class="skip" href="#projects">Skip to projects</a>
+<nav aria-label="Main">
   <a class="me" href="#top">Jahidul Islam Shihab</a>
-  <a href="#about">About</a>
-  <a href="#projects">Projects</a>
-  <a href="#research">Research</a>
-  <a href="#skills">Skills</a>
-  <a href="#contact">Contact</a>
-  <a class="cv" href="cv.pdf">CV</a>
-</div></nav>
-
-<div id="tags"></div>
-<p id="caption" aria-live="polite"></p>
+  <div class="links" id="links">
+    <a href="#projects">Projects</a>
+    <a href="#research">Research</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+    <a href="cv.pdf">CV</a>
+  </div>
+  <button class="lamp" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="ray" d="M6.6 13.5h10.8l2 6H4.6z"/><path d="M9 3.5h6l3.4 8H5.6zM12 11.5V20M8.2 20.5h7.6"/></svg><span>Dark mode</span></button>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+</nav>
 
 <main id="top">
-  <header class="hero"><div class="wrap"><div class="text">
-    <h1>Md. Jahidul Islam Shihab</h1>
-    <p class="role">Computer Science and Engineering, with a major in Computer Networking</p>
-    <p class="about">I work on networks, mobile and web apps, games, blockchain and AI. Every jar on the shelf is one of my projects. Click a jar to open it and see how the project works.</p>
-    <div class="row"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="cv.pdf">Download CV</a></div>
-    <p class="open">Open to engineering jobs, internships and M.Sc. study. Based in Dhaka, Bangladesh.</p>
-  </div></div></header>
+  <div class="tour">
+    <header class="hero">
+      <h1>Md. Jahidul Islam Shihab</h1>
+      <p class="role">Computer Science and Engineering, with a major in Computer Networking</p>
+      <p class="about">This is my desk. The things on it are my projects: networks, apps, games, blockchain and AI. <span class="hint">Pick one to see how it works, or scroll.</span></p>
+      <div class="row"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="cv.pdf">Download CV</a></div>
+      <p class="open">Open to engineering jobs, internships and M.Sc. study. Dhaka, Bangladesh.</p>
+    </header>
 
-  <section id="about"><div class="wrap">
-    <div class="portrait">
-      <svg viewBox="0 0 520 600" aria-hidden="true"><path class="arch" d="M40 600V270a220 220 0 0 1 440 0v330z"/></svg>
-      <img src="assets/shihab.webp" width="720" height="960" alt="Md. Jahidul Islam Shihab in a navy suit and round glasses">
-    </div>
-    <div class="text">
-      <h2>About me</h2>
-      <p class="lead">I am completing a B.Sc. in Computer Science and Engineering at BUBT in Dhaka, with a major in Computer Networking.</p>
-      <dl>
-        <div><dt>Networks</dt><dd>In my labs I planned addresses, configured routing and set up services such as DHCP, DNS and NAT.</dd></div>
-        <div><dt>Apps</dt><dd>In team projects I develop the screens, the server and the data behind them, with Flutter, FastAPI and Flask.</dd></div>
-        <div><dt>Games</dt><dd>I developed desktop games in Python with Pygame.</dd></div>
-        <div><dt>Blockchain</dt><dd>I worked on smart contracts in Solidity and deployed them to an Ethereum test network.</dd></div>
-        <div><dt>AI</dt><dd>I take part in work on spam messages, malware images and body movement.</dd></div>
-      </dl>
-      <div class="row"><a class="btn main" href="cv.pdf">Download CV</a><a class="btn" href="https://www.linkedin.com/in/jahidulislamshihab">LinkedIn</a><a class="btn" href="https://github.com/Jahidulsh">GitHub</a></div>
-    </div>
-  </div></section>
+    <div class="stage" aria-hidden="true"><canvas id="scene"></canvas><span id="name"></span></div>
 
-  <section id="projects" aria-label="Projects">
-    <article class="project" id="network-labs" data-say="One link goes down, so the message takes the other route." data-short="Network labs">
-      <div class="wrap"><div class="text">
-        <p>Course work, August to November 2025</p>
-        <h2>Cisco networking labs</h2>
+    <section class="panel" id="projects" aria-labelledby="h-projects">
+      <h2 id="h-projects">Projects</h2>
+      <article class="stop" id="network-labs">
+        <h3>Cisco networking labs</h3>
+        <p class="meta">Course work, August to November 2025</p>
         <p class="lead">Networks planned, configured and tested in Packet Tracer, plus Cat-6 cables made by hand.</p>
         <dl>
           <div><dt>My part</dt><dd>Configuration, testing and lab reports</dd></div>
-          <div><dt>Result</dt><dd>Static routing, RIP, OSPF, VLSM, NAT, DHCP, DNS, wireless</dd></div>
+          <div><dt>Topics</dt><dd>Static routing, RIP, OSPF, VLSM, NAT, DHCP, DNS, wireless</dd></div>
           <div><dt>Built with</dt><dd>Cisco Packet Tracer</dd></div>
         </dl>
-        <div class="row"><button class="btn main open-jar" type="button" aria-expanded="false" hidden>Open the jar</button><a class="btn" href="https://github.com/Jahidulsh/Network">View the labs</a></div>
-      </div></div>
-    </article>
-    <article class="project" id="attendx" data-say="Scan the code, check in and get the certificate." data-short="AttendX">
-      <div class="wrap"><div class="text">
-        <p>QR attendance, quizzes and certificates, 2026</p>
-        <h2>AttendX</h2>
+        <p class="say">On the desk: messages take the short cable. Cut it and they go the other way.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Cut a cable</button><a class="btn main" href="https://github.com/Jahidulsh/Network">View the labs</a></div>
+      </article>
+      <article class="stop" id="gobuddy">
+        <h3>GoBuddy</h3>
+        <p class="meta">Team project, 2026</p>
+        <p class="lead">A travel app. Plan a trip day by day, track the budget, save favourite places and ask an AI chat for advice.</p>
+        <dl>
+          <div><dt>My part</dt><dd>Flutter frontend, FastAPI backend and SQLite database</dd></div>
+          <div><dt>Result</dt><dd>27 REST endpoints, 9 tables, an AI travel chat and bcrypt password hashing</dd></div>
+          <div><dt>Built with</dt><dd>Flutter, Dart, FastAPI, SQLite</dd></div>
+        </dl>
+        <p class="say">On the desk: the phone draws an example trip, one stop for each day.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Draw the route again</button><a class="btn main" href="https://github.com/Jahidulsh/Gobuddy">View the code</a></div>
+      </article>
+      <article class="stop" id="attendx">
+        <h3>AttendX</h3>
+        <p class="meta">Team of 5, 2026</p>
         <p class="lead">Students scan a QR code to check in, take the quiz and download a certificate. Teachers can turn a lecture file into quiz questions.</p>
         <dl>
-          <div><dt>My part</dt><dd>The data rules behind check-in, quizzes and certificates, in a team of 5</dd></div>
+          <div><dt>My part</dt><dd>The data rules behind check-in, quizzes and certificates</dd></div>
           <div><dt>Result</dt><dd>Nobody can check in or submit a quiz twice. 40 of 40 tests passed for the whole app</dd></div>
           <div><dt>Built with</dt><dd>Flask, JavaScript, SQLite</dd></div>
         </dl>
-        <div class="row"><button class="btn main open-jar" type="button" aria-expanded="false" hidden>Open the jar</button><a class="btn" href="https://github.com/Jahidulsh/qr-attendance-certificate-system">View the code</a></div>
-      </div></div>
-    </article>
-    <article class="project" id="gobuddy" data-say="Three places, three days, one route." data-short="GoBuddy">
-      <div class="wrap"><div class="text">
-        <p>Travel assistant app, 2026</p>
-        <h2>GoBuddy</h2>
-        <p class="lead">Plan a trip day by day, track the budget, save favourite places and ask an AI chat for advice.</p>
-        <dl>
-          <div><dt>My part</dt><dd>Flutter frontend, FastAPI backend and SQLite database, in a team project</dd></div>
-          <div><dt>Result</dt><dd>27 REST endpoints, an AI travel chat and bcrypt password hashing</dd></div>
-          <div><dt>Built with</dt><dd>Flutter, Dart, FastAPI, SQLite</dd></div>
-        </dl>
-        <div class="row"><button class="btn main open-jar" type="button" aria-expanded="false" hidden>Open the jar</button><a class="btn" href="https://github.com/Jahidulsh/Gobuddy">View the code</a></div>
-      </div></div>
-    </article>
-    <article class="project" id="detector" data-say="A genuine box matches its record on the blockchain. A copy does not." data-short="Fake Detector">
-      <div class="wrap"><div class="text">
-        <p>Blockchain product check, 2026</p>
-        <h2>Fake Product Detector</h2>
+        <p class="say">On the desk: scan the code, check in, and the certificate gets its seal.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Scan again</button><a class="btn main" href="https://github.com/Jahidulsh/qr-attendance-certificate-system">View the code</a></div>
+      </article>
+      <article class="stop" id="detector">
+        <h3>Fake Product Detector</h3>
+        <p class="meta">Team of 4, first-listed author, 2026</p>
         <p class="lead">Scan the QR code on a box to see if the product is genuine, then claim it with the secret code inside.</p>
         <dl>
-          <div><dt>My part</dt><dd>The smart contracts and their deployment to the Sepolia test network, as first-listed author in a team of 4</dd></div>
+          <div><dt>My part</dt><dd>The smart contracts and their deployment to the Sepolia test network</dd></div>
           <div><dt>Result</dt><dd>20 of 20 tests passed, 10 attack scenarios compared, 66.5% lower cost per item in batches of 200</dd></div>
           <div><dt>Built with</dt><dd>Solidity, Ethereum, JavaScript</dd></div>
         </dl>
-        <div class="row"><button class="btn main open-jar" type="button" aria-expanded="false" hidden>Open the jar</button><a class="btn" href="https://github.com/Jahidulsh/fake-product-detector-blockchain">View the code</a></div>
-      </div></div>
-    </article>
-    <article class="project" id="smart-task" data-say="Finished tasks get a tick. A bell reminds you about the rest." data-short="Smart-Task">
-      <div class="wrap"><div class="text">
-        <p>Task manager, 2025</p>
-        <h2>Smart-Task</h2>
-        <p class="lead">Users plan tasks and follow what is pending, missed or completed. Admins manage everything from a dashboard.</p>
+        <p class="say">On the desk: two boxes look the same, but only one has a record on the blockchain.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Check both boxes again</button><a class="btn main" href="https://github.com/Jahidulsh/fake-product-detector-blockchain">View the code</a></div>
+      </article>
+      <article class="stop" id="smart-task">
+        <h3>Smart-Task</h3>
+        <p class="meta">Team of 4, 2025</p>
+        <p class="lead">A task manager. Users plan tasks and follow what is pending, missed or completed. Admins manage everything from a dashboard.</p>
         <dl>
-          <div><dt>My part</dt><dd>Web pages, Flask backend and MySQL database, in a team of 4</dd></div>
+          <div><dt>My part</dt><dd>Web pages, Flask backend and MySQL database</dd></div>
           <div><dt>Result</dt><dd>Hashed passwords, protected admin pages and a reminder check every minute</dd></div>
           <div><dt>Built with</dt><dd>Flask, MySQL, JavaScript</dd></div>
         </dl>
-        <div class="row"><button class="btn main open-jar" type="button" aria-expanded="false" hidden>Open the jar</button><a class="btn" href="https://github.com/Jahidulsh/Smart-Task">View the code</a></div>
-      </div></div>
-    </article>
-    <article class="project" id="game-hive" data-say="Your turn. Move the mouse or your finger to play." data-short="Game Hive">
-      <div class="wrap"><div class="text">
-        <p>Five desktop games</p>
-        <h2>The Game Hive</h2>
+        <p class="say">On the desk: finished tasks get a tick, and the bell rings for the one that is due.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Tick the list again</button><a class="btn main" href="https://github.com/Jahidulsh/Smart-Task">View the code</a></div>
+      </article>
+      <article class="stop" id="game-hive">
+        <h3>The Game Hive</h3>
+        <p class="meta">Team of 5</p>
         <p class="lead">Brick Buster, Maze, Trapper, Hangman and Tic-Tac-Toe in one launcher, with shared leaderboards.</p>
         <dl>
-          <div><dt>My part</dt><dd>Game development and the saved scores, in a team of 5</dd></div>
-          <div><dt>Result</dt><dd>Player records, leaderboards and statistics for every game</dd></div>
+          <div><dt>My part</dt><dd>Game development and the database for saved scores</dd></div>
+          <div><dt>Result</dt><dd>Player records, leaderboards and statistics</dd></div>
           <div><dt>Built with</dt><dd>Python, Pygame, MySQL</dd></div>
         </dl>
-        <div class="row"><button class="btn main open-jar" type="button" aria-expanded="false" hidden>Open the jar</button><a class="btn" href="https://github.com/Jahidulsh/the-game-hive">View the code</a></div>
-      </div></div>
-    </article>
-    <article class="project" id="spam" data-say="The model reads each message and drops it in the right box." data-short="SMS spam">
-      <div class="wrap"><div class="text">
-        <p>Machine learning, 2026</p>
-        <h2>SMS spam detection</h2>
-        <p class="lead">A model that separates spam messages from normal ones.</p>
+        <p class="say">On the desk: this one is a real game. Move your mouse or finger over it to play.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Start a new game</button><a class="btn main" href="https://github.com/Jahidulsh/the-game-hive">View the code</a></div>
+      </article>
+      <article class="stop" id="spam">
+        <h3>SMS spam detection</h3>
+        <p class="meta">Team of 5, 2026</p>
+        <p class="lead">A machine learning model that separates spam messages from normal ones.</p>
         <dl>
-          <div><dt>My part</dt><dd>Team member, in a team of 5</dd></div>
+          <div><dt>My part</dt><dd>Team member</dd></div>
           <div><dt>Result</dt><dd>96.5% accuracy on 1,034 test messages</dd></div>
           <div><dt>Built with</dt><dd>Python, scikit-learn, TF-IDF, Naive Bayes</dd></div>
         </dl>
-        <p class="note">This jar holds 1,034 seeds, one for each test message. The 36 blue ones are the messages the model got wrong.</p>
-        <div class="row"><button class="btn main open-jar" type="button" aria-expanded="false" hidden>Open the jar</button><a class="btn" href="https://github.com/Jahidulsh/ai-course-project">View the code</a></div>
-      </div></div>
-    </article>
-    <article class="project" id="smartbill" data-say="Every item is read, and the receipt prints at the end." data-short="SmartBill">
-      <div class="wrap"><div class="text">
-        <p>Supermarket billing, 2025</p>
-        <h2>SmartBill</h2>
-        <p class="lead">A console program that sells from stock, applies customer discounts and saves every receipt.</p>
+        <p class="say">On the desk: every message lands in the inbox or in the spam tray.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Send more messages</button><a class="btn main" href="https://github.com/Jahidulsh/ai-course-project">View the code</a></div>
+      </article>
+      <article class="stop" id="smartbill">
+        <h3>SmartBill</h3>
+        <p class="meta">Team of 4, 2025</p>
+        <p class="lead">A supermarket billing program that sells from stock, applies customer discounts and saves every receipt.</p>
         <dl>
-          <div><dt>My part</dt><dd>Team member, in a team of 4</dd></div>
+          <div><dt>My part</dt><dd>Team member</dd></div>
           <div><dt>Result</dt><dd>Stock updates after each sale, with 5% and 15% customer discounts</dd></div>
           <div><dt>Built with</dt><dd>Java, object-oriented programming</dd></div>
         </dl>
-        <div class="row"><button class="btn main open-jar" type="button" aria-expanded="false" hidden>Open the jar</button><a class="btn" href="https://github.com/Jahidulsh/Super-Market-System">View the code</a></div>
-      </div></div>
-    </article>
+        <p class="say">On the desk: an example bill with the 5% discount.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Print another receipt</button><a class="btn main" href="https://github.com/Jahidulsh/Super-Market-System">View the code</a></div>
+      </article>
+    </section>
+
+    <section class="panel" id="research" aria-labelledby="h-research">
+      <h2 id="h-research">Research</h2>
+      <article class="stop" id="malware-study">
+        <h3>Does packing fool malware-image classifiers?</h3>
+        <p class="meta">Co-author, team of 3, 2026. Not published yet</p>
+        <p class="lead">Malware files can be drawn as pictures and sorted by an image model. Attackers pack files to hide them. We trained five model configurations on 22,190 images from two public datasets to see how packing changes the accuracy.</p>
+        <table><caption>ResNet-50 was the most accurate on both datasets</caption><thead><tr><td></td><th scope="col">MaleVis</th><th scope="col">Malimg</th></tr></thead><tbody><tr><th scope="row">ResNet-50</th><td style="--v:93.38">93.38%</td><td style="--v:98.2">98.20%</td></tr><tr><th scope="row">ViT</th><td style="--v:85.36">85.36%</td><td style="--v:91.38">91.38%</td></tr><tr><th scope="row">ViM</th><td style="--v:84.59">84.59%</td><td style="--v:96.94">96.94%</td></tr><tr><th scope="row">MambaVision</th><td style="--v:83.86">83.86%</td><td style="--v:96.87">96.87%</td></tr><tr><th scope="row">Mamba</th><td style="--v:45.31">45.31%</td><td style="--v:39.18">39.18%</td></tr></tbody></table>
+        <p class="small">Test accuracy, one training run per model. ViM and MambaVision ran with substitute backbones. The effect of packing was different on each dataset, which suggests it does not come from the model alone. My part: project administration, validation, and reviewing and editing the manuscript.</p>
+        <div class="row"><button class="btn play" type="button" hidden>Draw the pictures again</button><a class="btn main" href="https://github.com/Jahidulsh/malware-image-packing-sensitivity">View the study</a></div>
+      </article>
+      <article class="stop" id="bmrev">
+        <h3>BMRev: judging movement with one camera</h3>
+        <p class="meta">Capstone project, team of 5, in progress</p>
+        <p class="lead">A framework that finds 33 body landmarks in ordinary video, measures the joint angles and compares them with a reference movement. The person needs no wearable sensors.</p>
+        <dl>
+          <div><dt>Now</dt><dd>A first version counts squats and checks sitting and standing posture. Accuracy has not been measured yet</dd></div>
+          <div><dt>Built with</dt><dd>Python, YOLOv11-Pose, MediaPipe, OpenCV</dd></div>
+        </dl>
+        <p class="say">On the desk: the figure is an illustration, not output from the system.</p>
+        <div class="row"><a class="btn main" href="https://github.com/Jahidulsh/bmrev-capstone-framework">See the code and report</a></div>
+      </article>
+    </section>
+  </div>
+
+  <section class="plain" id="about" aria-labelledby="h-about">
+    <div class="portrait"><img src="assets/shihab.webp" width="720" height="960" loading="lazy" alt="Md. Jahidul Islam Shihab in a navy suit and round glasses"></div>
+    <div class="text">
+      <h2 id="h-about">About me</h2>
+      <p class="lead">I am completing a B.Sc. in Computer Science and Engineering at BUBT in Dhaka, with a major in Computer Networking.</p>
+      <p>In my labs I planned addresses, configured routing and set up services such as DHCP, DNS and NAT. In team projects I develop the screens, the server and the data behind them. I also made desktop games in Python and deployed smart contracts to an Ethereum test network.</p>
+      <p>I am interested in computer vision, deep learning and cybersecurity, and I would like to continue with an M.Sc.</p>
+      <h3>Education</h3>
+      <dl class="years">
+        <div><dt>2023 to 2027 (expected)</dt><dd><b>B.Sc. in Computer Science and Engineering</b>Bangladesh University of Business and Technology (BUBT), Dhaka. All projects and research on this page are from this degree.</dd></div>
+        <div><dt>2022</dt><dd><b>Higher Secondary Certificate</b>Dhaka Udyan Govt. College</dd></div>
+        <div><dt>2020</dt><dd><b>Secondary School Certificate, Science</b>National Bangla High School</dd></div>
+      </dl>
+    </div>
   </section>
 
-  <section id="research"><div class="wrap">
-    <h2>Research</h2>
-
-    <div class="study">
-      <div class="text">
-        <h3>Does packing fool malware-image classifiers?</h3>
-        <p>Malware files can be drawn as pictures and sorted by an image model. Attackers pack files to hide them. The study trained five model configurations on 22,190 images from two public datasets to see how packing changes the accuracy.</p>
-        <p>The effect was different on each dataset, which suggests it does not come from the model alone.</p>
-        <p class="small">Co-author in a team of 3, 2026. My part was project administration, validation, and reviewing and editing the manuscript. The manuscript is not published yet.</p>
-        <div class="row"><a class="btn" href="https://github.com/Jahidulsh/malware-image-packing-sensitivity">View the study</a></div>
-      </div>
-      <div class="chart">
-        <p><b>ResNet-50 was the most accurate on both datasets</b></p>
-        <div class="key"><span style="--c:var(--turmeric)">MaleVis</span><span style="--c:var(--leaf)">Malimg</span></div>
-          <div class="bar"><b>ResNet-50</b><div class="t" style="--c:var(--turmeric)"><i style="width:72.8%"></i>93.38%</div><div class="t" style="--c:var(--leaf)"><i style="width:76.6%"></i>98.20%</div></div>
-          <div class="bar"><b>ViT</b><div class="t" style="--c:var(--turmeric)"><i style="width:66.6%"></i>85.36%</div><div class="t" style="--c:var(--leaf)"><i style="width:71.3%"></i>91.38%</div></div>
-          <div class="bar"><b>ViM</b><div class="t" style="--c:var(--turmeric)"><i style="width:66.0%"></i>84.59%</div><div class="t" style="--c:var(--leaf)"><i style="width:75.6%"></i>96.94%</div></div>
-          <div class="bar"><b>MambaVision</b><div class="t" style="--c:var(--turmeric)"><i style="width:65.4%"></i>83.86%</div><div class="t" style="--c:var(--leaf)"><i style="width:75.6%"></i>96.87%</div></div>
-          <div class="bar"><b>Mamba</b><div class="t" style="--c:var(--turmeric)"><i style="width:35.3%"></i>45.31%</div><div class="t" style="--c:var(--leaf)"><i style="width:30.6%"></i>39.18%</div></div>
-        <p class="small">Test accuracy, one training run per model. ViM and MambaVision ran with substitute backbones.</p>
-      </div>
-    </div>
-
-    <div class="study">
-      <canvas id="pose" role="img" aria-label="Drawing of a person doing a squat with body landmarks and the knee angle marked"></canvas>
-      <div class="text">
-        <h3>BMRev: judging movement with one camera</h3>
-        <p>A framework that finds 33 body landmarks in ordinary video, measures the joint angles and compares them with a reference movement. The first version counts squats and checks sitting and standing posture. The person needs no wearable sensors and gets feedback on screen.</p>
-        <p class="small">Capstone project in a team of 5, in progress. Python, YOLOv11-Pose, MediaPipe and OpenCV. Accuracy has not been measured yet. The moving figure is an illustration, not output from the system.</p>
-        <div class="row"><a class="btn" href="https://github.com/Jahidulsh/bmrev-capstone-framework">See the code and report</a></div>
-      </div>
-    </div>
-    <p>I am interested in computer vision, deep learning and cybersecurity, and I would like to continue with an M.Sc.</p>
-  </div></section>
-
-  <section id="skills"><div class="wrap">
-    <h2>Skills</h2>
+  <section class="plain" id="skills" aria-labelledby="h-skills">
+    <h2 id="h-skills">Skills</h2>
     <dl class="list">
-        <div><dt>Networking</dt><dd>Cisco Packet Tracer, subnetting, VLSM, VLANs, inter-VLAN routing, static routing, RIP, OSPF, EIGRP, STP, ACLs, NAT, DHCP, DNS</dd><dd>Cisco labs and university major</dd></div>
-        <div><dt>Web and mobile apps</dt><dd>Flutter, FastAPI, Flask, REST APIs, Firebase, HTML5, CSS3</dd><dd>GoBuddy, Smart-Task</dd></div>
-        <div><dt>AI and computer vision</dt><dd>scikit-learn, NumPy, OpenCV, YOLOv11-Pose, MediaPipe, Google Colab, Kaggle datasets</dd><dd>SMS spam detection, BMRev</dd></div>
-        <div><dt>Blockchain</dt><dd>Solidity, Ethereum Sepolia test network, Remix IDE</dd><dd>Fake Product Detector</dd></div>
-        <div><dt>Games</dt><dd>Python, Pygame</dd><dd>The Game Hive</dd></div>
-        <div><dt>Programming</dt><dd>Python, Java, JavaScript, C, C++, Dart, Solidity, SQL</dd><dd></dd></div>
-        <div><dt>Databases</dt><dd>MySQL, SQLite, table design, keys and constraints</dd><dd>AttendX, GoBuddy, Smart-Task, The Game Hive</dd></div>
-        <div><dt>Tools</dt><dd>Git, GitHub, Linux, LaTeX, Jupyter Notebook</dd><dd></dd></div>
+      <div><dt>Networking</dt><dd>Cisco Packet Tracer, subnetting, VLSM, VLANs, inter-VLAN routing, static routing, RIP, OSPF, EIGRP, STP, ACLs, NAT, DHCP, DNS</dd></div>
+      <div><dt>Web and mobile apps</dt><dd>Flutter, FastAPI, Flask, REST APIs, Firebase, HTML5, CSS3</dd></div>
+      <div><dt>AI and computer vision</dt><dd>scikit-learn, NumPy, OpenCV, YOLOv11-Pose, MediaPipe, Google Colab, Kaggle datasets</dd></div>
+      <div><dt>Blockchain</dt><dd>Solidity, Ethereum Sepolia test network, Remix IDE</dd></div>
+      <div><dt>Games</dt><dd>Python, Pygame</dd></div>
+      <div><dt>Programming</dt><dd>Python, Java, JavaScript, C, C++, Dart, Solidity, SQL</dd></div>
+      <div><dt>Databases</dt><dd>MySQL, SQLite, table design, keys and constraints</dd></div>
+      <div><dt>Tools</dt><dd>Git, GitHub, Linux, LaTeX, Jupyter Notebook</dd></div>
+      <div><dt>Languages</dt><dd>Bangla, English</dd></div>
     </dl>
-    <h2>Education</h2>
-    <dl class="list">
-        <div><dt>B.Sc. in Computer Science and Engineering</dt><dd>Bangladesh University of Business and Technology (BUBT), Dhaka. Major in Computer Networking. I did all the projects and research on this page during this degree.</dd><dd>2023 to 2027 (expected)</dd></div>
-        <div><dt>Higher Secondary Certificate</dt><dd>Dhaka Udyan Govt. College</dd><dd>2022</dd></div>
-        <div><dt>Secondary School Certificate, Science</dt><dd>National Bangla High School</dd><dd>2020</dd></div>
-    </dl>
-  </div></section>
+  </section>
 
-  <section id="contact"><div class="wrap"><div class="text">
-    <h2>Have a job or a project for me?</h2>
+  <section class="plain" id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact">Have a job or a project for me?</h2>
     <a class="mail" href="mailto:shihab2004s@gmail.com">shihab2004s@gmail.com</a>
     <div class="row">
       <button class="btn main" id="copy" type="button">Copy email address</button>
@@ -232,13 +207,13 @@
       <a class="btn" href="https://github.com/Jahidulsh">GitHub</a>
       <a class="btn" href="cv.pdf">Download CV</a>
     </div>
-  </div></div></section>
+  </section>
 </main>
-<footer><div class="wrap">Md. Jahidul Islam Shihab, Dhaka, Bangladesh</div></footer>
+<footer>Md. Jahidul Islam Shihab, Dhaka, Bangladesh</footer>
 
-<script src="js/three.min.js"></script>
-<script src="js/shop.js"></script>
-<script src="js/demos.js"></script>
-<script src="js/main.js"></script>
+<script defer src="js/three.min.js"></script>
+<script defer src="js/desk-model.js"></script>
+<script defer src="js/desk.js"></script>
+<script defer src="js/main.js"></script>
 </body>
 </html>

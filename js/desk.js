@@ -1,4 +1,5 @@
 // The 3D desk: loads the model, moves the camera and plays one small animation for each project.
+// The visitor uses it with my hands (js/hands.js): the hand follows the pointer, touches a thing, and then it works.
 // The light and shadows are already painted into pictures, so the page only has to show them.
 // That is why it stays smooth on phones.
 
@@ -95,7 +96,7 @@ function makeDesk(canvas, options) {
   const acts = {};
 
   // Desk at rest: a small network map on the monitor
-  acts.hero = { length: 0, draw() {
+  acts.desk = { length: 0, draw() {
     const { x } = monitorSheet; x.fillStyle = "#17211f"; x.fillRect(0, 0, 1024, 576); x.strokeStyle = "#5b7a72"; x.lineWidth = 4;
     const p = { a: [512, 150], b: [270, 300], c: [754, 300], d: [150, 450], e: [390, 450], f: [634, 450], g: [874, 450] };
     [["a", "b"], ["a", "c"], ["b", "c"], ["b", "d"], ["b", "e"], ["c", "f"], ["c", "g"]].forEach(([m, n]) => { x.beginPath(); x.moveTo(...p[m]); x.lineTo(...p[n]); x.stroke(); });
@@ -120,11 +121,11 @@ function makeDesk(canvas, options) {
     const way = () => !cut.c1 ? ["c1"] : !cut.c0 && !cut.c2 ? ["c0", "c2"] : null, text = () => { const off = Object.keys(cut).filter(k => cut[k]).map(k => cableNames[k]), w = way(); return !off.length ? "Every cable works. Messages take the short yellow one." : `${off.join(", ").replace(/, (?=[^,]*$)/, " and ").replace(/^./, c => c.toUpperCase())} ${off.length > 1 ? "are" : "is"} cut. ` + (w ? w.length > 1 ? "Messages go around through blue and orange." : "Messages still take the short yellow cable." : "No way is left. Click a cable to repair it."); };
     const label = () => options.label("network-labs", way()?.[0] === "c1" && !cut.c0 && !cut.c2 ? "Cut a cable" : "Repair the cables");
     const near = () => { let best = null, d = 26; for (const k in lines) for (let i = 1; i < 40; i++) { lines[k].getPoint(i / 40, spot).project(camera); const q = Math.hypot((spot.x + 1) / 2 * W - cursor.x, (1 - spot.y) / 2 * H - cursor.y); if (q < d) { d = q; best = k; } } return best; };
-    acts["network-labs"] = { length: Infinity, still: 6, hint: new T.Vector3(...lines.c1.getPoint(.46).toArray()),
+    acts["network-labs"] = { line: (k, at) => lines[k].getPoint(at, new T.Vector3()), length: Infinity, still: 6, hint: new T.Vector3(...lines.c1.getPoint(.46).toArray()),
       start() { cut = {}; since = -9; touched = false; label(); }, press() { touched = true; since = this.t || 0; cut = Object.values(cut).some(Boolean) ? {} : { c1: true }; label(); return text(); },
       over: () => !!near(), tap() { const k = near(); if (!k) return; touched = true; since = this.t || 0; cut[k] = !cut[k]; label(); return text(); },
       draw(t) {
-        this.t = t; if (!touched && t > 4.5 && !calm) { touched = true; cut = { c1: true }; since = t; label(); options.say("network-labs", text()); }
+        this.t = t; if (!touched && t > 4.2 && !calm) { touched = true; cut = { c1: true }; since = t; label(); options.say("network-labs", text()); }
         const w = way(), total = w ? w.reduce((s, k) => s + long[k], 0) : 1;
         dots.forEach((d, i) => { d.visible = !!w && t > .2 && t > since + .3; if (!w) return; let s = (t * 2.1 + i * total / dots.length) % total; for (const k of w) { if (s <= long[k]) { lines[k].getPointAt(Math.min(1, s / long[k]), d.position); break; } s -= long[k]; } });
         for (const k in crosses) crosses[k].scale.setScalar(cut[k] ? Math.max(.001, span(t, since, since + .25)) || .001 : .001);
@@ -136,7 +137,7 @@ function makeDesk(canvas, options) {
   {
     const example = [[170, 420], [318, 330], [330, 210]], from = [92, 590]; let mine = null;
     const at = () => onPlane(phone, D.anchors.phone.w, D.anchors.phone.h);
-    acts.gobuddy = { length: 5, still: 5, hint: phone.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, .1, 0)), start() { mine = null; this.length = 5; }, press() { mine = null; this.length = 5; return "An example trip, one stop for each day. Click the map to plan your own."; },
+    acts.gobuddy = { tip(t) { const p = [from, ...example], k = Math.min(2.999, span(t, .4, 3.4) * 3), i = Math.floor(k), q = k - i; return [mix(p[i][0], p[i + 1][0], q) / 432, mix(p[i][1], p[i + 1][1], q) / 956]; }, length: 5, still: 5, hint: phone.getWorldPosition(new T.Vector3()).add(new T.Vector3(0, .1, 0)), start() { mine = null; this.length = 5; }, press() { mine = null; this.length = 5; return "An example trip, one stop for each day. Click the map to plan your own."; },
       over: () => { const q = at(); return !!q && q.v > .16 && q.v < .7; },
       tap() { const q = at(); if (!q || q.v < .16 || q.v > .7) return; if (!mine || mine.length === 3) mine = []; mine.push([Math.min(396, Math.max(36, q.u * 432)), Math.min(650, Math.max(232, q.v * 956))]); this.length = .9; again(); return ["Day 1 is on the map. Click where you want to go on day 2.", "Day 2 is set. Click once more for day 3.", "Your 3-day route is ready. Click the map to start a new one."][mine.length - 1]; },
       draw(t) {
@@ -214,7 +215,7 @@ function makeDesk(canvas, options) {
     const play = (g) => { which = g; act.used = true; act.keys = true; glide = null; if (g === "maze") { newMaze("play"); return mazeText; } reset(); return brickText; };
     function go(dx, dy) { if (M.state !== "play" || wall(M.x + dx, M.y + dy)) return false; M.x += dx; M.y += dy; M.moved = true; const n = M.trail.length; if (n > 1 && M.trail[n - 2][0] === M.x && M.trail[n - 2][1] === M.y) M.trail.pop(); else M.trail.push([M.x, M.y]);
       if (M.x === M.goal[0] && M.y === M.goal[1]) { const points = Math.ceil(M.time); M.state = "win"; M.points = points; M.best = Math.max(M.best, points); dir = finger = null; options.say("game-hive", `You win with ${points} points, one for each second left. Press the orange button for a new maze.`); } return true; }
-    const act = acts["game-hive"] = { length: Infinity, still: 0, hint: game.getWorldPosition(new T.Vector3()), grab: true, start() { which = "maze"; act.keys = false; dir = finger = glide = null; newMaze("demo"); }, press: play, over: () => { const p = part(); return !!p && !p.body; },
+    const act = acts["game-hive"] = { thumb: () => dir ? { side: 0, x: dir[0], y: -dir[1] } : flash > 0 ? { side: pressed.position.x > 0 ? 1 : 0, x: 0, y: -1 } : null, length: Infinity, still: 0, hint: game.getWorldPosition(new T.Vector3()), grab: true, start() { which = "maze"; act.keys = false; dir = finger = glide = null; newMaze("demo"); }, press: play, over: () => { const p = part(); return !!p && !p.body; },
       key(k, on) { if (!act.keys) return false; const d = { ArrowLeft: [-1, 0], a: [-1, 0], ArrowRight: [1, 0], d: [1, 0], ArrowUp: [0, -1], w: [0, -1], ArrowDown: [0, 1], s: [0, 1] }[k]; if (!d) return false; if (on) { if (!dir || dir[0] !== d[0] || dir[1] !== d[1]) { dir = d; next = 0; } } else if (dir && dir[0] === d[0] && dir[1] === d[1]) dir = null; return true; },
       down() { const p = part(); if (!p || p.body) return; act.used = true; act.keys = true;
         if (p.button === "orange") { light(orangeB.x, orangeB.y); return play(which); } if (p.button === "dark") { light(darkB.x, darkB.y); return play(which === "maze" ? "brick" : "maze"); }
@@ -248,8 +249,7 @@ function makeDesk(canvas, options) {
     const land = (e, t) => { e.from = t; e.y = .25 + Math.min(8, count[e.spam]) * .035; e.tilt = (count[e.spam] % 3 - 1) * .05; e.z = 1.75 + (count[e.spam] % 2) * .16; count[e.spam]++; }, fresh = () => { count[0] = count[1] = 0; mails.forEach((e, i) => land(e, .2 + i * .72)); }; fresh();
     const trays = [box(-7.5, 0, .7, -5.5, .7, 3.5), box(-5.35, 0, .7, -3.35, .7, 3.5)], which = () => trays.findIndex(b => onBox(b)); let sample = 0;
     acts.spam = { length: 5.4, still: 5.4, hint: new T.Vector3(-5.42, .5, 2.1), start() { fresh(); this.length = 5.4; }, press() { fresh(); this.length = 5.4; return "Six example messages. Type your own above to test the real model."; }, over: () => which() >= 0,
-      quiet() { const a = acts[names[active]]; if (a?.key) { a.keys = false; a.up(); } },
-    send(spam) { const t = this.t || 0, e = mails.filter(q => q.spam === +spam).sort((a, b) => a.from - b.from)[0]; land(e, t); this.length = Math.max(this.length, t + 1.4); this.used = true; }, tap() { const i = which(); if (i >= 0) return { example: i, number: sample++ }; },
+      send(spam) { const t = this.t || 0, e = mails.filter(q => q.spam === +spam).sort((a, b) => a.from - b.from)[0]; land(e, t); this.length = Math.max(this.length, t + 1.4); this.used = true; }, tap() { const i = which(); if (i >= 0) return { example: i, number: sample++ }; },
       draw(t) { this.t = t; mails.forEach((e) => { const k = clamp((t - e.from) / 1.15), s = soft(k), { m } = e, x = e.spam ? -4.35 : -6.5; m.visible = e.s.visible = k > 0; m.position.set(mix(-5.43, x, soft(k * 1.25 - .25)), mix(4.4, e.y, s), mix(1.0, e.z, s)); m.rotation.set(mix(-.5, -Math.PI / 2, s), 0, Math.sin(k * Math.PI) * (e.spam ? -.22 : .22) + e.tilt * s); m.material.uniforms.uAlpha.value = clamp(k * 6); e.s.position.set(m.position.x, e.y - .02, e.z); e.s.material.uniforms.uAlpha.value = .35 * s * (k < 1 ? 1 : 0); }); }, end() { fresh(); this.draw(5.4); } };
   }
 
@@ -275,14 +275,14 @@ function makeDesk(canvas, options) {
       async file(f) { const data = new Uint8Array(await f.slice(0, 262144).arrayBuffer()), draw = (d) => canvasOf((_, __, i) => i < d.length ? d[i] : 22); let small = null; try { small = new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer()); } catch {} pics = [draw(data), small ? draw(small) : example[1]]; own = f.name.length > 26 ? f.name.slice(0, 23) + "..." : f.name; again(); this.used = true; return small ? `The first ${Math.min(5184, data.length).toLocaleString("en")} bytes of ${own}, then the same data compressed, which is what a packer does. The file stays on your device.` : `The first bytes of ${own}. The file stays on your device.`; },
       draw(t) { const { x } = monitorSheet; x.fillStyle = "#17211f"; x.fillRect(0, 0, 1024, 576); x.imageSmoothingEnabled = false;
         pics.forEach((p, i) => { const a = 96 + i * 456, k = clamp((t - .3 - i * 1.9) / 1.7), rows = Math.floor(k * SIZE), step = 376 / SIZE; x.fillStyle = "#24302e"; x.fillRect(a, 96, 376, 376); if (rows) x.drawImage(p, 0, 0, SIZE, rows, a, 96, 376, rows * step); if (k > 0 && k < 1) { x.fillStyle = orange; x.fillRect(a, 96 + rows * step, 376, 5); } x.fillStyle = "#f1f5f4"; face(x, 31, 650); x.fillText(own ? i ? "After compression" : "Your file" : i ? "The same file, packed" : "A file drawn as a picture", a, 70); });
-        x.imageSmoothingEnabled = true; x.fillStyle = "#a9bab5"; face(x, 25, 500); x.fillText(own || "Illustration. Not a real malware sample.", 96, 528); monitorSheet.t.needsUpdate = true; }, end() { acts.hero.draw(); } };
+        x.imageSmoothingEnabled = true; x.fillStyle = "#a9bab5"; face(x, 25, 500); x.fillText(own || "Illustration. Not a real malware sample.", 96, 528); monitorSheet.t.needsUpdate = true; }, end() { acts.desk.draw(); } };
   }
 
   // 10. BMRev: a figure does a squat. Move over the screen to control it, and every full squat is counted.
   {
     const eye = add(place("camled"), new T.PlaneGeometry(.055, .055), flat("#3ddc97", 1), 0, 0, .012); eye.visible = false; let k = 0, want = null, when = 0, deep = false, squats = 0;
     const area = () => onPlane(monitor, D.anchors.monitor.w, D.anchors.monitor.h), steer = () => { const q = area(); if (q) { want = clamp((q.v - .22) / .5); when = performance.now(); acts.bmrev.used = true; } return !!q; };
-    acts.bmrev = { length: Infinity, still: 1.6, grab: true, hint: monitor.getWorldPosition(new T.Vector3()), start() { eye.visible = true; want = null; deep = false; squats = 0; }, end() { eye.visible = false; acts.hero.draw(); }, over: () => !!area(), move: steer, down() { if (steer()) return "Move down for a squat and up to stand. A full squat is counted when you stand up again."; }, draw(time, dt) {
+    acts.bmrev = { get depth() { return k; }, length: Infinity, still: 1.6, grab: true, hint: monitor.getWorldPosition(new T.Vector3()), start() { eye.visible = true; want = null; deep = false; squats = 0; }, end() { eye.visible = false; acts.desk.draw(); }, over: () => !!area(), move: steer, down() { if (steer()) return "Move down for a squat and up to stand. A full squat is counted when you stand up again."; }, draw(time, dt) {
       const mine = want != null && performance.now() - when < 2600, auto = (1 - Math.cos(time * 1.15)) / 2; k = calm && !mine ? auto : mix(k, mine ? want : auto, 1 - Math.exp(-dt * (mine ? 9 : 5))); if (mine) { if (k > .82) deep = true; else if (deep && k < .2) { deep = false; squats++; options.say("bmrev", squats === 1 ? "One full squat. Go on." : `${squats} full squats.`); } } else deep = false;
       const { x } = monitorSheet, L = 106, rad = Math.PI / 180, shin = 30 * k * rad, thigh = 82 * k * rad, back = 38 * k * rad, arm = (12 + 78 * k) * rad; x.fillStyle = "#17211f"; x.fillRect(0, 0, 1024, 576);
       const ankle = [400, 486], knee = [ankle[0] + Math.sin(shin) * L, ankle[1] - Math.cos(shin) * L], hip = [knee[0] - Math.sin(thigh) * L, knee[1] - Math.cos(thigh) * L], neck = [hip[0] + Math.sin(back) * 126, hip[1] - Math.cos(back) * 126], elbow = [neck[0] + Math.sin(arm) * 62, neck[1] + Math.cos(arm) * 62 + 6], wrist = [elbow[0] + Math.sin(arm + .15) * 58, elbow[1] + Math.cos(arm + .15) * 58], head = [neck[0] + Math.sin(back * .5) * 44, neck[1] - Math.cos(back * .5) * 44], toe = [ankle[0] + 48, ankle[1] + 14], heel = [ankle[0] - 14, ankle[1] + 14];
@@ -291,10 +291,52 @@ function makeDesk(canvas, options) {
       const a1 = Math.atan2(hip[1] - knee[1], hip[0] - knee[0]), a2 = Math.atan2(ankle[1] - knee[1], ankle[0] - knee[0]); let deg = Math.abs(a1 - a2) / rad; if (deg > 180) deg = 360 - deg; x.fillStyle = "#f1f5f4"; face(x, 82, 750); x.fillText(Math.round(deg) + "°", 640, 280); face(x, 30, 500); x.fillText("Knee angle", 642, 324); face(x, 48, 750); x.fillText(squats, 640, 416); face(x, 30, 500); x.fillText(squats === 1 ? "squat" : "squats", 640 + 34 * String(squats).length, 416); x.fillStyle = "#a9bab5"; face(x, 25, 500); x.fillText("Illustration, not output from the system", 520, 62); monitorSheet.t.needsUpdate = true; } };
   }
 
+  // ---------- My hands: what they do at each project
+  const hands = makeHands(T, scene, shared, look, { flat, glow }), A = D.anchors, P3 = (x, y, z) => new T.Vector3(x, y, z), onSheet = (o, a, u, v) => o.localToWorld(P3((u - .5) * a.w, (.5 - v) * a.h, .02)), byMouse = (n) => n === "malware-study" || n === "bmrev";
+  let pointAt = null, press = 0, back = 0; const qrFace = place("qr"), certFace = place("cert"), mouseAt = P3(2.30, .30, 1.55), qa = P3(), qb = P3();
+  // While the first animation of a project plays, the finger shows it: [point, how, distance]
+  const show = {
+    "network-labs": (t) => t > 3.3 && t < 5 && [acts["network-labs"].line("c1", .46), "down", Math.abs(t - 4.25) < .22 ? 0 : .3],
+    gobuddy: (t) => t > .1 && t < 3.9 && [onSheet(phone, A.phone, ...acts.gobuddy.tip(t)), "in", 0],
+    attendx: (t) => t > 2.6 && t < 3.9 && [P3(6.12, .04, .02), "down", Math.abs(t - 3.2) < .2 ? 0 : .4],
+    detector: (t) => t > .1 && t < 4 && [P3(t < 1.9 ? 7.6 : 9.55, .85, -1.74), "in", .3],
+    "smart-task": (t) => { const i = [.5, 1.45, 2.4].findIndex(a => t < a + .5); return i >= 0 ? [onSheet(notes, A.notes, .13, (198 + i * 124) / 800), "down", Math.abs(t - [.5, 1.45, 2.4][i] - .15) > .24 ? .3 : 0] : t > 2.9 && t < 4.4 && [P3(10.75, .60, .35), "down", Math.abs(t - 3.65) > .16 ? .4 : 0]; },
+    smartbill: (t) => t < .8 && [P3(-9.05, 1.0, 3.45), "down", t > .15 && t < .45 ? 0 : .35]
+  };
+  // What is under the pointer: something upright, something on the desk, or the desk itself
+  function surface(name) {
+    let best = null, d = 1e9; const keep = (p, how) => { const q = p.distanceTo(ray.origin); if (q < d) { d = q; best = [p.clone(), how]; } }, plane = (o, a, how) => { const q = onPlane(o, a.w, a.h); if (q) keep(o.localToWorld(P3(q.x, q.y, .02)), how); }, solid = (b, how) => { if (ray.intersectBox(b, hit)) keep(hit, how); };
+    if (name === "gobuddy") plane(phone, A.phone, "in"); if (name === "attendx") { plane(qrFace, A.qr, "in"); plane(certFace, A.cert, "down"); } if (name === "smart-task") { plane(notes, A.notes, "down"); solid(box(10.35, 0, -.05, 11.15, .60, .75), "down"); }
+    if (name === "detector") [7.75, 9.75].forEach(x => solid(box(x - .75, 0, -2.9, x + .75, 1.75, -1.8), "in")); if (name === "smartbill") solid(box(-10.8, 0, 1.6, -8.6, .98, 4.1), "down"); if (name === "spam") solid(box(-7.5, 0, .7, -3.35, .5, 3.5), "down");
+    if (!best && ray.direction.y < 0) { const p = P3().copy(ray.origin).addScaledVector(ray.direction, -ray.origin.y / ray.direction.y); if (Math.abs(p.x) < 11.4 && p.z > -3.4 && p.z < 4.4) best = [p, "down"]; } return best;
+  }
+  // The shoulder is always outside the picture: under its lower edge, as far away as an arm is long
+  function shoulder(x, near) { qa.set((left / W) + x * (1 - left / W), -1.42, .5).unproject(camera).sub(camera.position).normalize(); const k = qb.copy(near).sub(camera.position).dot(qa), miss = qb.copy(camera.position).addScaledVector(qa, k).distanceTo(near), pull = Math.sqrt(Math.max(0, 5.6 * 5.6 - miss * miss)); let go = Math.max(2, k - pull); if (camera.position.y + qa.y * go < 1.9 && qa.y < 0) go = Math.max(1.5, (1.9 - camera.position.y) / qa.y); return camera.position.clone().addScaledVector(qa, go); }
+  const rest3 = (i, p, f, pose, S, extra) => ({ p, f: f.normalize(), n: P3(0, 1, 0), pose, S, ...extra });
+  function work(dt, t, name, a) {
+    press = Math.max(0, press - dt); const [L, R] = hands.arms; L.goal = R.goal = null; if (options.view || lite && !a?.used) return false;
+    if (name === "game-hive") {                                                                  // both hands hold the console, the thumbs press
+      const c = game.matrixWorld, x = P3().setFromMatrixColumn(c, 0), y = P3().setFromMatrixColumn(c, 1), z = P3().setFromMatrixColumn(c, 2), o = P3().setFromMatrixPosition(c), push = acts["game-hive"].thumb();
+      [0, 1].forEach(i => { const s = i ? 1 : -1, f = P3().copy(y).multiplyScalar(.93).addScaledVector(x, -s * .20).addScaledVector(z, -.10), n = P3().copy(x).multiplyScalar(s * .62).addScaledVector(z, .78), p = P3().copy(o).addScaledVector(x, s * 1.93).addScaledVector(y, -1.02).addScaledVector(z, -.02), hit2 = push && push.side === i; hands.arms[i].goal = { p, f: f.normalize(), n: n.normalize(), pose: "hold", S: shoulder(s * .62, p), bend: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, hit2 ? push.x * .18 : 0, hit2 ? .30 : 0, hit2 ? .15 : 0], speed: 14 }; });
+      return press > 0 || !!push;
+    }
+    if (name === "desk" || byMouse(name)) {                                                      // typing, or one hand on the mouse
+      const run = name === "desk" ? !calm && (t - arrived) / 1000 < 5.5 : false, k = run ? t / 1000 : 0, tap = (q) => run ? Math.max(0, Math.sin(k * 8.5 + q * 2.1) * Math.sin(k * 3.1 + q)) * .34 : 0, bend = (o) => [tap(o), 0, 0, tap(o + 2), 0, 0, tap(o + 4), 0, 0, tap(o + 6), 0, 0, 0, tap(o + 1), 0];
+      const pl = P3(-1.35 + (run ? Math.sin(k * 1.3) * .10 : 0), .62, 2.75); L.goal = rest3(0, pl, P3(.14, -.05, -1), "type", shoulder(-.42, pl), { bend: bend(0), speed: 9 });
+      if (name === "desk") { const pr = P3(.95 + (run ? Math.cos(k * 1.1) * .10 : 0), .62, 2.75); R.goal = rest3(1, pr, P3(-.14, -.05, -1), "type", shoulder(.42, pr), { bend: bend(9), speed: 9 }); }
+      else { const pr = mouseAt.clone().add(P3(mouse.sx * .5, .36, .95 + mouse.sy * .5)); R.goal = rest3(1, pr, P3(-.10, -.06, -1), "mouse", shoulder(.62, pr), { bend: press > 0 ? [.22, .1] : null, speed: 12 }); } return run || press > 0;
+    }
+    const first = a && !a.used && clock >= 0 && !calm && show[name]?.(clock), q = pointAt || first; let S, f;
+    if (q) { S = shoulder(name === "gobuddy" || name === "network-labs" ? .62 : .50, q[0]); f = hands.finger(1, q[0], q[1], S, pointAt ? press > 0 ? 0 : .26 : q[2] || 0); R.goal = { ...f, S, speed: press > 0 ? 20 : pointAt ? 14 : 9 }; }
+    else if (name === "spam" && a && !a.used && clock < 5) { const i = Math.min(5, Math.max(0, Math.floor((clock - .1) / .72))), x = -5.42 + [-.75, -.75, .9, -.75, .9, -.75][i], p = P3(x + .3, 1.9 - Math.sin(Math.min(1, ((clock - .1) % .72) / .5) * Math.PI) * .4, 3.5); R.goal = rest3(1, p, P3(-.15, -.16, -1), "rest", shoulder(.55, p), { speed: 8 }); }
+    return press > 0;
+  }
+  function follow(px, py) { const n = names[active]; if (!ready || !n || n === "desk" || n === "game-hive" || byMouse(n)) { pointAt = null; return; } aim(px, py); pointAt = surface(n); }
+
   // ---------- Camera stops: look at (x, y, z), turn, tilt, and the width and height that must fit
   const stops = {
-    hero: [-.35, .55, 0, -.26, .40, 25, 11.5], "network-labs": [-8.45, .2, -1.35, -.05, .86, 7.3, 5.6], gobuddy: [-4.55, 1.25, -1.8, .02, .24, 3.6, 3.7], attendx: [5.0, .75, -1.35, -.18, .55, 4.6, 4.3], detector: [8.75, 1.2, -2.35, -.12, .30, 5.2, 4.4],
-    "smart-task": [9.3, .1, 1.75, -.06, .92, 5.0, 4.7], "game-hive": [4.72, .35, 2.45, -.04, .82, 3.62, 2.7], spam: [-5.42, .55, 1.9, .10, .66, 5.3, 5.2], smartbill: [-9.65, 1.3, 2.6, .26, .42, 4.2, 4.6], "malware-study": [0, 2.9, -2.6, .05, .10, 7.7, 5.2], bmrev: [0, 3.15, -2.6, -.07, .08, 7.9, 5.4]
+    desk: [.1, 1.05, .1, -.08, .58, 13.0, 9.0], "network-labs": [-8.3, .2, -.7, .05, .84, 8.0, 6.8], gobuddy: [-4.35, 1.05, -1.2, .02, .40, 5.0, 5.0], attendx: [5.1, .75, -.9, -.10, .56, 5.6, 5.0], detector: [8.75, 1.1, -1.9, -.08, .38, 6.2, 5.4],
+    "smart-task": [9.3, .1, 1.9, -.06, .88, 5.8, 5.4], "game-hive": [4.72, .30, 2.70, -.04, .84, 5.0, 3.8], spam: [-5.42, .55, 2.2, .06, .68, 6.0, 5.8], smartbill: [-9.5, 1.15, 2.7, .10, .52, 5.2, 5.2], "malware-study": [.35, 2.0, -.9, .0, .34, 8.4, 7.6], bmrev: [.35, 2.05, -.9, -.04, .32, 8.6, 7.7]
   };
   const names = options.ids, table = names.map(n => options.view || stops[n]), now = [], speed = new Array(7).fill(0), pose = new Array(7), to = new T.Vector3(), eye = new T.Vector3();
   let W = 0, H = 0, left = 0, dpr = Math.min(devicePixelRatio || 1, 2), covered = false, ready = false;
@@ -327,11 +369,12 @@ function makeDesk(canvas, options) {
     if (mode !== wantMode) { mode = calm ? wantMode : mode < wantMode ? Math.min(wantMode, mode + dt / .7) : Math.max(wantMode, mode - dt / .7); moving = true; } shared.uMode.value = soft(mode); floor.material.uniforms.uAlpha.value = .3 - .24 * soft(mode);
     lamps.forEach(l => { l.off.visible = mode < .5; l.h.material.uniforms.uAlpha.value = soft(mode) * .5; });
     // The project on the screen plays once when you arrive
-    const at = Math.round(step); if (at !== active && Math.abs(step - at) < .36) { if (active >= 0) finish(active); active = at; const a = acts[names[at]]; clock = 0; resumeAt = t + 250; a.used = false; a.start?.(); arrived = t; options.stop?.(names[at], !!a.grab); }
+    const at = Math.round(step); if (at !== active && Math.abs(step - at) < .36) { if (active >= 0) finish(active); active = at; const a = acts[names[at]]; clock = 0; resumeAt = t + 250; a.used = false; a.start?.(); arrived = t; pointAt = null; options.stop?.(names[at], !!a.grab); }
     const a = active >= 0 && acts[names[active]]; if (a && a.length) { if ((calm || lite) && !a.used) { if (clock !== -1) { a.draw(a.still, .016); clock = -1; } } else if (clock < a.length) { if (t > resumeAt) clock += dt; a.draw(Math.min(clock, a.length), dt); moving = true; } }
-    const bill = acts.smartbill, room = names[active] === "hero" || names[active] === "smartbill" ? 1 : 0; if (bill.share !== room) { bill.share = calm ? room : room ? Math.min(1, bill.share + dt * 1.6) : Math.max(0, bill.share - dt * 1.6); if (names[active] !== "smartbill") bill.draw(bill.still); moving = true; }      // the receipt goes back in when it would hide the routers
+    const bill = acts.smartbill, room = names[active] === "desk" || names[active] === "smartbill" ? 1 : 0; if (bill.share !== room) { bill.share = calm ? room : room ? Math.min(1, bill.share + dt * 1.6) : Math.max(0, bill.share - dt * 1.6); if (names[active] !== "smartbill") bill.draw(bill.still); moving = true; }      // the receipt goes back in when it would hide the routers
+    camera.updateMatrixWorld(); if (work(dt, t, names[active], a)) moving = true; if (hands.update(dt, calm || lite)) moving = true;
     // A ring shows where to click, two times, until the visitor does it
-    const since = (t - arrived) / 1000 - (a && a.hint ? Math.min(2.2, a.length) : 0), show = a && a.hint && !a.used && !calm && !lite && since > 0 && since < 3.2; hintRing.visible = !!show; if (show) { const k = since % 1.6 / 1.3; hintRing.position.copy(a.hint); hintRing.scale.setScalar(.5 + k * now[6 - 1] * .045); hintRing.material.uniforms.uAlpha.value = k < 1 ? (1 - k) * .9 : 0; moving = true; }
+    const since = (t - arrived) / 1000 - (a && a.hint ? Math.min(2.2, a.length) : 0), show = a && a.hint && !a.used && !calm && !lite && since > 0 && since < 3.2; hintRing.visible = !!show && !options.view; if (show) { const k = since % 1.6 / 1.3; hintRing.position.copy(a.hint); hintRing.scale.setScalar(.5 + k * now[6 - 1] * .045); hintRing.material.uniforms.uAlpha.value = k < 1 ? (1 - k) * .9 : 0; moving = true; }
     // Draw
     const yaw = now[3] + mouse.sx * .09, tilt = now[4] + mouse.sy * .045, d = now[5]; to.set(now[0], now[1], now[2]); eye.set(Math.sin(yaw) * Math.cos(tilt), Math.sin(tilt), Math.cos(yaw) * Math.cos(tilt)).multiplyScalar(d).add(to); camera.position.copy(eye); camera.lookAt(to); camera.near = Math.max(.5, d - 22); camera.far = d + 60; camera.updateProjectionMatrix(); facing.forEach(m => { m.quaternion.copy(camera.quaternion); if (m.parent !== world && m.parent !== scene) { m.parent.getWorldQuaternion(q0); m.quaternion.premultiply(q0.invert()); } });
     const hide = left && step >= 1; if (hide !== covered) { covered = hide; renderer.setScissorTest(false); renderer.clear(); renderer.setScissorTest(hide); if (hide) renderer.setScissor(left, 0, W - left, H); }
@@ -355,13 +398,15 @@ function makeDesk(canvas, options) {
   function pick(px, py) { if (!ready) return null; aim(px, py); let best = null, near = 1e9; boxes.forEach(([n, b]) => { const q = onBox(b); if (q && q < near) { near = q; best = n; } }); return best; }
 
   return {
-    async start() { size(); await load(); Object.values(acts).forEach(rest); acts.hero.draw(); acts["game-hive"].draw(0, 0); ready = awake = true; frame(performance.now()); measure(); wake(); },
+    async start() { size(); await Promise.all([load(), hands.load()]); Object.values(acts).forEach(a => rest(a)); acts.desk.draw(); acts["game-hive"].draw(0, 0); ready = awake = true; frame(performance.now()); measure(); wake(); },
     scroll(s) { if (s !== step) { step = s; wake(); } }, resize() { if (size()) wake(); }, night(on, now2) { wantMode = on ? 1 : 0; if (now2) mode = wantMode; wake(); },
     pointer(x, y) { mouse.x = x; mouse.y = y; wake(); },
-    play(name, extra) { const a = acts[name], at = names.indexOf(name); if (active !== at) { if (active >= 0) finish(active); active = at; a.start?.(); arrived = performance.now(); options.stop?.(name, !!a.grab); } a.used = true; const text = a.press?.(extra); if (Number.isFinite(a.length)) again(); else { if (clock === -1) clock = 0; wake(); } return text; },
-    tap: (x, y) => ask("tap", x, y), down: (x, y) => ask("down", x, y), move: (x, y) => ask("move", x, y), over: (x, y) => ask("over", x, y), up() { acts[names[active]]?.up?.(); }, key(k, on) { const used = !!acts[names[active]]?.key?.(k, on); if (used) wake(); return used; },
+    play(name, extra) { const a = acts[name], at = names.indexOf(name); if (active !== at) { if (active >= 0) finish(active); active = at; a.start?.(); arrived = performance.now(); options.stop?.(name, !!a.grab); } a.used = true; if (a.hint && name !== "game-hive") { pointAt = [a.hint.clone(), name === "gobuddy" || name === "attendx" || name === "detector" ? "in" : "down"]; press = .3; clearTimeout(back); back = setTimeout(() => { pointAt = null; wake(); }, 900); } const text = a.press?.(extra); if (Number.isFinite(a.length)) again(); else { if (clock === -1) clock = 0; wake(); } return text; },
+    // A click: first the finger touches the thing, then it works
+    touch(x, y, done) { const a = acts[names[active]]; if (!a?.tap || !a.over || !ask("over", x, y)) return; follow(x, y); press = .45; clearTimeout(back); wake(); if (calm || lite || byMouse(names[active])) { done(ask("tap", x, y)); return; } const from = performance.now(), at = active, wait = () => { if (active !== at) return; const h = hands.arms[1]; if ((h.far < .16 && performance.now() - from > 70) || performance.now() - from > 420) { press = .18; done(ask("tap", x, y)); } else requestAnimationFrame(wait); }; requestAnimationFrame(wait); },
+    follow(x, y) { follow(x, y); wake(); }, unfollow() { if (pointAt) { pointAt = null; wake(); } }, down: (x, y) => ask("down", x, y), move: (x, y) => ask("move", x, y), over: (x, y) => ask("over", x, y), up() { acts[names[active]]?.up?.(); }, key(k, on) { const used = !!acts[names[active]]?.key?.(k, on); if (used) wake(); return used; },
     quiet() { const a = acts[names[active]]; if (a?.key) { a.keys = false; a.up(); } },
     send(spam) { acts.spam.send(spam); wake(); }, file: (f) => acts["malware-study"].file(f),
-    show(on) { visible = on; if (on) wake(); }, pick, get current() { return names[active]; }, camera, renderer, debug: () => ({ step, active, clock, awake, dpr, lite, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles })
+    show(on) { visible = on; if (on) wake(); }, pick, hands, get current() { return names[active]; }, camera, renderer, debug: () => ({ step, active, clock, awake, dpr, lite, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles })
   };
 }

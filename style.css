@@ -45,7 +45,8 @@ a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; 
 nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 28px; height: var(--nav); padding-inline: var(--pad); background: var(--page); font-weight: 500; font-size: 16px; }
 nav a { text-decoration: none; padding-block: 12px; }
 nav a:hover { color: var(--cable); }
-nav .me { margin-right: auto; font: 750 18px/1 "Red Hat Display", sans-serif; letter-spacing: -.01em; }
+nav .me img { border-radius: 50%; }
+nav .me { display: flex; align-items: center; gap: 10px; padding-block: 0; margin-right: auto; font: 750 18px/1 "Red Hat Display", sans-serif; letter-spacing: -.01em; }
 nav .links { display: flex; gap: clamp(16px, 2.2vw, 30px); }
 nav button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 nav button:hover { color: var(--cable); }
@@ -62,25 +63,35 @@ nav button:hover { color: var(--cable); }
 .btn.main { background: var(--green); border-color: var(--green); color: var(--on-green); }
 .btn.main:hover { background: var(--ink); border-color: var(--ink); color: var(--page); }
 
+/* First view: my film on the right, the words on the dark side. The film fades into the dark, so the words never sit on me. */
+.hero { position: relative; display: grid; align-items: center; min-height: min(calc(100svh - var(--nav)), 62vw); padding: 40px var(--pad); background: #1c1713; color: #fff; overflow: hidden; }
+.film { position: absolute; right: 0; top: 0; width: 70%; height: 100%; object-fit: cover; object-position: 30% 50%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 26%); mask-image: linear-gradient(90deg, transparent, #000 26%); }
+.words { position: relative; display: grid; gap: 20px; width: min(43%, 620px); }
+.hero h1 { font-size: clamp(40px, 4.9vw, 88px); font-weight: 800; line-height: .98; letter-spacing: -.032em; }
+.hero .role { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; font-weight: 500; max-width: 21em; }
+.hero .about, .hero .open { color: #d3cbc3; max-width: 28em; }
+.hero .open { font-size: 15px; }
+.hero .btn { border-color: #fff; color: #fff; }
+.hero .btn:hover { background: rgba(255, 255, 255, .14); }
+.hero .btn.main { background: #f0a24a; border-color: #f0a24a; color: #1c1713; }
+.hero .btn.main:hover { background: #fff; border-color: #fff; color: #1c1713; }
+.pause { position: absolute; right: 16px; bottom: 14px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 6px; background: rgba(28, 23, 19, .78); color: #fff; font: 500 14px "Red Hat Text", sans-serif; cursor: pointer; }
+
 /* The tour: text on the left, the desk on the right. The desk has its own area, so text never sits on it. */
 .tour { position: relative; --text: 43%; }
-.stage { position: sticky; top: var(--nav); height: calc(100svh - var(--nav)); margin-top: calc(var(--nav) - 100svh); overflow: hidden; z-index: 0; }
+.stage { position: sticky; top: var(--nav); height: calc(100svh - var(--nav)); overflow: hidden; z-index: 0; }
 .stage.grab { touch-action: none; }
 .stage { user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .stage canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
 .stage.ready canvas { opacity: 1; }
 #name { position: absolute; left: 0; top: 0; padding: 6px 12px; border-radius: 5px; background: var(--ink); color: var(--page); font-weight: 600; font-size: 15px; line-height: 1.3; white-space: nowrap; opacity: 0; transition: opacity .15s; pointer-events: none; }
 #name.on { opacity: 1; }
-
-.hero { position: relative; z-index: 1; width: var(--text); height: calc(100svh - var(--nav)); min-height: 520px; padding: 0 0 5vh var(--pad); display: grid; align-content: center; gap: 22px; }
-.hero h1 { font-size: clamp(40px, 5vw, 92px); font-weight: 800; line-height: .98; letter-spacing: -.032em; }
-.hero .role { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.35; font-weight: 500; max-width: 21em; }
-.hero .about, .hero .open { color: var(--soft); max-width: 30em; }
-.hero .open { font-size: 15px; }
+.stage + .panel { margin-top: calc(var(--nav) - 100svh); }
 
 .panel { position: relative; z-index: 1; width: var(--text); background: var(--page); padding-left: var(--pad); padding-right: clamp(20px, 3vw, 48px); }
 .panel > h2 { padding-top: 16vh; }
 .stop { display: grid; align-content: center; gap: 16px; min-height: calc(100svh - var(--nav)); padding-block: 9vh; scroll-margin-top: 0; }
+#desk h2 { margin-bottom: 4px; }
 .stop h3 { font-size: clamp(28px, 3vw, 42px); }
 .stop .meta { color: var(--soft); margin-top: -8px; }
 .lead { font-size: 19px; line-height: 1.5; }
@@ -145,12 +156,15 @@ footer { position: relative; z-index: 2; padding: 0 var(--pad) 28px; font-size: 
   .menu { display: inline-flex !important; font-weight: 600; }
   nav .links { position: absolute; inset: var(--nav) 0 auto; display: none; grid-template-columns: 1fr 1fr; gap: 0 24px; padding: 6px var(--pad) 18px; background: var(--page); border-block: 1.5px solid var(--line); font-size: 18px; }
   nav .links.open { display: grid; }
-  .hero { height: auto; min-height: calc(100svh - var(--nav) - var(--view)); padding: 14px var(--pad) 10px; gap: 12px; }
+  .hero { display: block; min-height: 0; padding: 0 0 34px; }
+  .film { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; max-height: 52svh; object-position: 36% 50%; -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
+  .words { width: auto; padding: 0 var(--pad); gap: 14px; margin-top: -6px; }
   .hero h1 { font-size: clamp(36px, 10.6vw, 60px); }
   .hero .role { font-size: 18px; }
   .hero .about { font-size: 16px; line-height: 1.45; }
-  .hero .open { display: none; }
-  .stage { height: var(--view); margin-top: 0; z-index: 2; background: var(--page); border-bottom: 1.5px solid var(--line); }
+  .pause { right: 12px; top: 12px; bottom: auto; }
+  .stage { height: var(--view); z-index: 2; background: var(--page); border-bottom: 1.5px solid var(--line); }
+  .stage + .panel { margin-top: 0; }
   .panel { padding-inline: var(--pad); }
   .panel > h2 { padding-top: 40px; }
   .stop { min-height: 0; padding-block: 34px 44px; scroll-margin-top: var(--view); gap: 13px; }
@@ -167,5 +181,5 @@ footer { position: relative; z-index: 2; padding: 0 var(--pad) 28px; font-size: 
   .no3d .stage { background-position: 50%; background-size: auto 100%; }
 }
 /* Phone held sideways */
-@media (max-width: 960px) and (max-height: 480px) { .tour { --view: 50svh; } }
+@media (max-width: 960px) and (max-height: 480px) { .tour { --view: 50svh; } .film { max-height: 60svh; object-position: 36% 8%; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#e7eae9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232f5a4e'/%3E%3Cpath d='M9 23h14M16 23v-8M10 15l6-7 6 7z' fill='%23f0a24a' stroke='%23f0a24a' stroke-width='2.4' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
 <script>try { if (localStorage.getItem("mode") === "dark") document.documentElement.dataset.mode = "dark"; } catch {}</script>
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#projects">Skip to projects</a>
@@ -36,12 +36,16 @@
     <header class="hero">
       <h1>Md. Jahidul Islam Shihab</h1>
       <p class="role">Computer Science and Engineering, with a major in Computer Networking</p>
-      <p class="about">This is my desk. The things on it are my projects: networks, apps, games, blockchain and AI. <span class="hint">Pick one, and use it with my hands.</span></p>
-      <div class="row"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="#overview">Quick view</a><a class="btn" href="cv.pdf">Download CV</a></div>
+      <p class="about">This is my desk. The things on it are my projects: networks, apps, games, blockchain and AI. <span class="hint">Pick one, and use it with my hands. Or walk around the desk with me.</span></p>
+      <div class="row start"><a class="btn main" href="#projects">See my projects</a><button class="btn" id="walk" type="button" hidden>Walk with me</button><a class="btn" href="#overview">Quick view</a><a class="btn" href="cv.pdf">Download CV</a></div>
+      <div class="walkbox" hidden>
+        <p id="tell" aria-live="polite"></p>
+        <div class="row"><button class="btn main" id="open" type="button" hidden>Open</button><button class="btn" id="wave" type="button">Wave</button><button class="btn" id="sit" type="button">Sit down</button></div>
+      </div>
       <p class="open">Open to engineering jobs, internships and M.Sc. study. Dhaka, Bangladesh.</p>
     </header>
 
-    <div class="stage" aria-hidden="true"><canvas id="scene"></canvas><span id="name"></span></div>
+    <div class="stage" aria-hidden="true"><canvas id="scene"></canvas><span id="name"></span><span id="bubble"></span></div>
 
     <section class="panel" id="projects" aria-labelledby="h-projects">
       <h2 id="h-projects">Projects</h2>
@@ -230,11 +234,12 @@
 </main>
 <footer>Md. Jahidul Islam Shihab, Dhaka, Bangladesh</footer>
 
-<script defer src="js/three.min.js?v=4"></script>
-<script defer src="js/desk-model.js?v=4"></script>
-<script defer src="js/hands-model.js?v=4"></script>
-<script defer src="js/hands.js?v=4"></script>
-<script defer src="js/desk.js?v=4"></script>
-<script defer src="js/main.js?v=4"></script>
+<script defer src="js/three.min.js?v=5"></script>
+<script defer src="js/desk-model.js?v=5"></script>
+<script defer src="js/hands-model.js?v=5"></script>
+<script defer src="js/hands.js?v=5"></script>
+<script defer src="js/person.js?v=5"></script>
+<script defer src="js/desk.js?v=5"></script>
+<script defer src="js/main.js?v=5"></script>
 </body>
 </html>
